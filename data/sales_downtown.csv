@@ -1,0 +1,13 @@
+store,manager,address,flavor_size,metric,Jan,Feb,Mar,Apr
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,vanilla-small,revenue,210,225,260,300
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,vanilla-small,units_sold,70,75,86,100
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,vanilla-large,revenue,340,355,390,430
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,vanilla-large,units_sold,85,89,97,107
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,chocolate-small,revenue,1950,205,230,255
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,chocolate-small,units_sold,65,68,76,85
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,chocolate-large,revenue,320,330,365,400
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,chocolate-large,units_sold,80,82,91,100
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,mint_choc_chip-small,revenue,150,160,190,230
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,mint_choc_chip-small,units_sold,50,53,63,76
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,mint_choc_chip-large,revenue,260,275,310,360
+Sweet Scoops - Downtown,Alex Chen,12 Maple St,mint_choc_chip-large,units_sold,65,68,77,90

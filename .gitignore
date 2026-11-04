@@ -1,0 +1,6 @@
+.direnv/
+.r-libs/
+*_files/
+presentation.html
+.quarto/
+/_extensions/coatless/webr
