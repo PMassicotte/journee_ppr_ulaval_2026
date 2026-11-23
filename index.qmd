@@ -1,0 +1,1322 @@
+---
+title: "Journée PPR 2026"
+subtitle: "Introduction to data cleaning with R"
+date: 2026-12-02
+lang: fr
+engine: markdown
+format:
+  revealjs:
+    fig-dpi: 300
+    theme: style/slides.scss
+    height: 1080
+    width: 1920
+    slide-level: 2
+    slide-number: c/t
+    transition: fade
+    background-transition: fade
+    center: false
+    chalkboard: true
+webr:
+  show-startup-message: true
+  packages: ["tidyverse", "gt"]
+filters:
+  - webr
+---
+
+# Quick Introduction to R
+
+```{webr}
+#| context: setup
+library(tidyverse)
+library(gt)
+options(readr.show_col_types = FALSE)
+
+data_url <- "https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data"
+
+for (f in c("sales_beachside.csv", "sales_downtown.csv")) {
+  download.file(file.path(data_url, f), f)
+}
+
+theme_update(
+  strip.background = element_blank(),
+  panel.border = element_blank(),
+  axis.ticks = element_blank(),
+  strip.text = element_text(face = "bold", size = 14L),
+  plot.title = element_text(size = 24L, hjust = 0.5, color = "#474448")
+)
+
+show_table <- function(df, font_size = 28) {
+  df |>
+    gt() |>
+    opt_table_font(font = "Montserrat") |>
+    tab_options(
+      table.width = pct(100),
+      table.font.size = px(font_size),
+      column_labels.font.size = px(font_size),
+      column_labels.font.weight = "bold",
+      column_labels.background.color = "#dbbc7f",
+      data_row.padding = px(8),
+      table.border.top.style = "hidden",
+      table.border.bottom.style = "hidden",
+      table_body.border.bottom.color = "#dbbc7f",
+      row.striping.include_table_body = TRUE,
+      row.striping.background_color = "#f4f6f5"
+    ) |>
+    opt_row_striping() |>
+    tab_style(
+      style = cell_text(color = "#475258", size = px(32)),
+      locations = cells_column_labels()
+    ) |>
+    cols_align(align = "center")
+}
+
+# webR wraps every stdout line in its own <code> element, which breaks gt's
+# multi-line HTML (and its scoped <style> block). Print gt tables as a single
+# line of raw HTML so they render exactly like the knitr version.
+registerS3method(
+  "print",
+  "gt_tbl",
+  function(x, ...) {
+    html <- as.character(gt::as_raw_html(x, inline_css = FALSE))
+    cat(gsub("[\r\n]+", " ", html))
+    invisible(x)
+  },
+  envir = asNamespace("gt")
+)
+```
+
+## What is R
+
+- R is a statistical programming language ...
+- xxx packages on CRAN
+- Very good plotting capabilities
+
+## Why using R
+
+During this course we will focus on R.
+
+- It is a free software!
+
+- It is cross-platforms (Windows, Mac and Linux).
+
+- Has exceptional graphics capabilities (ideal for preparing scientific manuscripts).
+
+- Easy to develop your own functions (**automation**).
+
+- Allows to keep a trace on how analyzes have been done (**reproducible**).
+
+- Packages and active development (25 000+ packages available on CRAN).
+
+## RStudio interface
+
+![](img/rstudio.png){fig-align="center" width=50% fig-alt="RStudio interface and its main components"}
+
+## Basics
+
+In its simplest form, R can be used as a calculator.
+
+```{webr}
+1 + 1
+```
+
+<br>
+<br>
+<br>
+
+. . .
+
+```{webr}
+2 + log(2)
+sin(pi / 2) # pi is a predefined constant in R
+```
+
+## Variables
+
+Printed results are interesting, but not very useful if we can not reuse them.
+
+> In R, two operators (**=** , **<-** ) can be used to assign a value to a variable. However, by convention **<-** is preferred. In RStudio, use keys **alt + -** to automatically insert the **<-** symbol.
+
+```{webr}
+x <- 120
+
+# Typing the name of the variable will print its value
+x
+
+x <- "hi"
+x
+```
+
+## Variable names
+
+> You have to be careful when choosing a variable name. There are few rules to respect.
+
+1. Can contain both letters and numbers, but must start with a letter (good: x123, bad: 1x23)
+
+2. Should not contain special characters (à, è, æ, ø, å, ?, %, ', $, etc.)
+
+3. Should not be the same as a R function or predefined variable name (`cos`, `sin`, `pi`, `min`, etc.)
+
+## Basic data types
+
+> - numeric: `12.3`, `pi`, `1`, etc.
+> - character: `"a"`, `"text"`, `"long text with space"`
+> - boolean/logical: `TRUE/1`, `FALSE/0`
+> - date: `2016-01-31` (use ISO format, large -> small)
+
+We can use the `class()` function to get the type of a variable.
+
+```{webr}
+x <- -32.234 # Create variable x and assign the value -32.234
+class(x) # What is the class of x?
+```
+
+## Basic data types
+
+#### Exercise #1
+
+What is the class of `x`?
+
+```{webr}
+x <- "2015-05-24"
+```
+
+<br>
+
+::: {.fragment}
+
+R will not automatically recognize this as a date. It will be considered as a character string. To convert it to a date, we can use the `as.Date()` function.
+
+```{webr}
+x <- as.Date("2015-05-24")
+x
+
+class(x)
+```
+
+:::
+
+## Vectors
+
+> - Vectors are arrays of successive elements. Elements of a vector can be, for example: **numeric**, **character**, **logical**, **date**.
+> - Vectors are created using the `c()` function with `,` used to separate elements.
+
+```{webr}
+x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values
+y <- c("This", "is", "a", "vector") # Vector of character values
+z <- c(FALSE, TRUE, FALSE, FALSE, TRUE) # Vector of logical values
+
+class(z)
+```
+
+## Exercise {.exercises}
+
+#### Question #1
+
+What is the class of this vector?
+
+```{webr}
+x <- c(1, "2", -3, "pi")
+```
+
+## Elements of vector
+
+> - Particular elements of a vector can be accessed using the **[]** operator.
+> - The first element of a vector is located at position 1.
+
+```{webr}
+x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values
+x[1] # Value at the first position
+x[1] + x[4] # 1 + 10
+```
+
+## Exercise {.exercises}
+
+Given the vector `x`:
+
+```{webr}
+x <- c(1, 4, -1, 10, 5.4)
+```
+
+#### Question #1
+
+What is the value of:
+
+```{webr}
+x[6]
+```
+
+## Exercise {.exercises}
+
+Given the vector `x`:
+
+```{webr}
+x <- c(1, 4, -1, 10, 5.4)
+```
+
+#### Question #2
+
+What is the value of:
+
+```{webr}
+x[-1]
+```
+
+## Elements of vector
+
+We can also apply a function to all elements of a vector.
+
+```{webr}
+x <- c(1, 4, -1, 10, 5.4)
+
+x / 2 # Divide all elements of x by 2
+sin(x) # sin value of all elements of x
+```
+
+## Elements of vector
+
+Vectors and matrices of the same size can be operated on arithmetically, with the operations acting element-wise.
+
+```{webr}
+x <- c(1, 3, 5, 1) # vector 1
+y <- c(3, 1, 4, 1) # vector 2
+
+x + y
+```
+
+## Exercise {.exercises}
+
+#### Question #1
+
+What will happen when executing the following code:
+
+```{webr}
+x <- c(1, 3, 5, 1) # vector 1
+y <- c(3, 1) # vector 2
+
+x + y
+```
+
+## Exercise {.exercises}
+
+#### Question #2
+
+What will happen when executing the following code:
+
+```{webr}
+x <- c(1, 3, 5, 1) # vector 1
+y <- c(3, 1, 4) # vector 2
+
+x + y
+```
+
+## Missing values
+
+Missing values in R are represented by `NA` (not available). All operations performed on NA values will return the value `NA`.
+
+```{webr}
+# Create a vector with one NA at the 4th position
+x <- c(1, 2, 3, NA, 5)
+
+x + 1
+```
+
+NA can be easily identified with the `is.na()` function.
+
+```{webr}
+is.na(x)
+```
+
+## Operations on NA
+
+Most R functions will return `NA` if such values are present in the data.
+
+```{webr}
+x <- c(1, 2, 3, NA, 5)
+mean(x) # Will returns NA
+```
+
+<br>
+
+::: {.fragment}
+
+You have to **explicitly** tell R what to do with `NA`. This is often done using the `na.rm` argument.
+
+```{webr}
+mean(x, na.rm = TRUE) # Remove NA values before calculating the mean
+```
+
+:::
+
+## Functions
+
+A function is a procedure that performs different commands and returns only the computed result.
+
+The user does not see the source code of the function since they are (usually) only interested in the result.
+
+## Schema of a function
+
+![](img/schema_function.svg){fig-align="center" width=60%}
+
+## Schema of a function
+
+For example, within the following code, the `mean()` and `rnorm()` functions are used to calculate the average of 10 numbers generated randomly.
+
+```{webr}
+
+numbers <- rnorm(10) # Generate 10 random numbers
+numbers
+
+mean(numbers)
+```
+
+We know what it does, but we do not know how it has been programmed internally.
+
+## Definition of a function
+
+![](img/function.svg){fig-align="center" width=60%}
+
+## Parameters order
+
+The order of the parameters passed to a function is **important**. There are two ways for passing parameters to a function.
+
+<br>
+
+### Unnamed approach
+
+```{webr}
+add(1, 2, 3) # R will automatically set x = 1, y = 2, z = 3
+```
+
+<br>
+
+### Named approach
+
+```{webr}
+add(x = 1, y = 2, z = 3) # The named approach is usually a better way
+```
+
+## Structure of a function
+
+```{webr}
+my_function <- function(param1, param2, ...) {
+  # Do something super cool with param1 and param2
+
+  # Return the result(s) of what you did in the function
+  return(...)
+}
+```
+
+The function `return()` is used to return the final result(s) of a function.
+
+## Your first R function
+
+Let's create a function that will sum 3 values.
+
+```{webr}
+my_first_r_function <- function(x, y, z) {
+  # Do something here with arguments x, y, z
+  result <- x + y + z
+
+  # Return the value of result
+  return(result)
+}
+
+# x = 1, y = 2, z = 3
+my_first_r_function(1, 2, 3)
+```
+
+## Your first R function
+
+```{webr}
+my_first_r_function <- function(x, y, z) {
+  # Do something here with arguments x, y, z
+  result <- x + y + z
+
+  # Return the value of result
+  return(result)
+}
+
+# x = -3.141593, y = 0.9092974, z = 32
+my_first_r_function(-pi, sin(2), 32)
+```
+
+## Quick-RStudio tip
+
+> To rapidly create a new function, start typing "fun" and press tab and select snippet.
+
+## Required vs optional parameters
+
+- Sometimes, a function needs a minimum number of parameters to be invoked. These are called **required parameters**.
+
+- On the other hand, **optional parameters** have default values and can be omitted.
+
+## Required parameters
+
+In some cases, parameters of a function must **obligatorily** be provided by the user.
+
+```{webr}
+my_first_r_function <- function(x, y, z) {
+  result <- x + y + z
+  return(result)
+}
+
+# x = 1, y = 2, z = 3
+my_first_r_function(1, 2, 3) # Call the function with 3 parameters.
+
+# x = 1, y = 2, z = ???
+my_first_r_function(1, 2) # Call the function with only 2 parameters.
+```
+
+## Optional parameters
+
+Optional parameters mean that the function has been written with default values for some of its parameters. If the user does not specify them, the default value will be used.
+
+```{webr}
+my_first_r_function <- function(x, y, z = 2) {
+  result <- x + y + z
+  return(result)
+}
+
+my_first_r_function(1, 2) # Same as x = 1, y = 2, z = 2
+```
+
+## Optional parameters
+
+```{webr}
+my_first_r_function <- function(x, y, z = 2) {
+  result <- x + y + z
+  return(result)
+}
+
+my_first_r_function(1, 2, 1) # Same as x = 1, y = 2, z = 1
+```
+
+## Packages
+
+There are already many functions defined in R.
+
+R has a rapidly growing community → users develop external functions which are grouped into **packages** or **libraries**.
+
+## R packages
+
+We first need to **install** and **load** libraries before we can use them.
+
+#### Installation
+
+```r
+# Install the package named "vegan". Only need to do it once.
+install.packages("vegan")
+```
+
+#### Loading
+
+```r
+# Load the library into memory. Has to be done every time you open R.
+library("vegan")
+```
+
+## R packages
+
+#### Updating
+
+```r
+# Update all installed packages. Should do it on a regular basis.
+update.packages(ask = FALSE)
+```
+
+## Packages
+
+There are a ton of packages on CRAN (20 000+) and not all of them are good.
+
+The frequency at which a package is updated is a good first sign of quality. The date at which a package has been updated can be found in the **DESCRIPTION** file.
+
+**vegan package**
+
+<small><https://cran.r-project.org/web/packages/available_packages_by_name.html></small>
+
+<small><https://cran.r-project.org/web/packages/vegan/index.html></small>
+
+## Using R help
+
+> Documentation is one of the most important aspects of a good package.
+
+```r
+browseVignettes() # List available vignettes in an HTML browser
+```
+
+```r
+help(sum) # Open the help file for the sum() function
+```
+
+## Importing data in R
+
+Until now we have been working with simple data generated within R.
+
+However, most of the time we want to work with external data.
+
+- Various sources and types of data: text file, images (geotif/raster).
+- Most of the time either **.csv** or **.xls** formats.
+
+## Data frames
+
+**Data frames** are important objects in R which are created when reading a file.
+
+Can be seen as an Excel tabular sheet:
+
+> - **Lines are observations**
+> - **Columns are variables**
+
+A data frame can be seen as a matrix with the difference that **columns (variables) can be of different types** (numerics, dates, characters, etc.).
+
+![](img/data_frame.png){fig-align="center" width=50% fig-alt="Grid showing variables as columns and observations as rows."}
+
+## Examples
+
+```{webr}
+# See the first 6 rows of the mtcars data frame (included in R)
+head(mtcars)
+```
+
+## Structure of a df
+
+After you open a data file, it is always a good idea to look at the structure of the returned data frame. This ensures that all variables have the right types.
+
+```{webr}
+str(mtcars) # str stands for structure
+```
+
+## Useful functions
+
+```{webr}
+names(mtcars) # List column names
+nrow(mtcars) # Return the number of rows (observations)
+ncol(mtcars) # Return the number of columns (variables)
+```
+
+## Accessing elements of data frame
+
+There are two main ways to access data of a data frame.
+
+#### First method
+
+The first way to access elements of a data frame consists in using **indexes** as we did for accessing matrix.
+
+For example,
+
+```{webr}
+mtcars[1, 3]
+```
+
+## Accessing elements of data frame
+
+Accessing columns of a data frame.
+
+```{webr}
+mtcars[, 4] # Column 4 (i.e "hp")
+```
+
+Accessing rows of a data frame.
+
+```{webr}
+mtcars[1, ] # First row
+```
+
+## Accessing elements of data frame
+
+#### Second method
+
+The second method to access elements of a data frame consists in using the `$` operator using the `df$variable` scheme.
+
+```{webr}
+mtcars$cyl # Return the values of the vector named "cyl"
+```
+
+## Accessing elements of data frame
+
+Using the second method makes things more obvious and easy to read since you don't have to wonder about the position (indexes) of the variables in the data frame.
+
+```{webr}
+mtcars$cyl[1:10] # first 10 values of the vector named "cyl"
+```
+
+## CSV and Excel files
+
+I recommend using the `readr` and `readxl` libraries for reading CSV and Excel files. These two libraries are not installed by default.
+
+::: {.center-align}
+![](img/readr_logo.png){width=150} ![](img/readxl_logo.png){width=150}
+:::
+
+```r
+install.packages("readr") # Package to read csv files
+install.packages("readxl") # Package to read Excel files
+```
+
+## CSV and Excel files
+
+Reading Excel files
+
+```r
+library(readxl) # Load the readxl package
+mydata <- read_excel("/path/to/myfile.xls")
+mydata <- read_excel("/path/to/myfile.xlsx", sheet = 3)
+```
+
+Reading csv files
+
+```r
+library(readr) # Load the readr package
+mydata <- read_csv("/path/to/myfile.csv") # Read some data
+```
+
+Use `read_csv2()` if you are using CSV files produced with EU settings (`;` instead of `,` separator).
+
+## Other file formats
+
+There are many file formats supported by R. This is a list of functions to use to open the most used file formats.
+
+| **Data format**                    | **Function**   | **Package** |
+| ---------------------------------- | -------------- | ----------- |
+| Comma separated values (.csv)      | `read_csv()`   | readr       |
+| Excel (.xls, .xlsx)                | `read_excel()` | readxl      |
+| Other text files (.txt, .dat, ...) | `read_delim()` | readr       |
+| Stata                              | `read_stata()` | haven       |
+| SPSS                               | `read_spss()`  | haven       |
+| SAS                                | `read_sas()`   | haven       |
+| Matlab file (.mat)                 | `readMat()`    | R.matlab    |
+
+## Reading files
+
+Functions to read files in R (using `readr`) often have the same schema:
+
+. . .
+
+:::: {.r-fit-text}
+::: {.code}
+
+read\_\*([\"file\"]{.fragment .highlight-orange}, [\<options\>]{.fragment .highlight-pastel})
+
+:::
+::::
+
+<br>
+
+::: {.columns .fragment}
+
+::: {.column width="50%"}
+
+Examples of [\<options\>]{.background-pastel .code} can be:
+
+- A single character used to separate fields within a record.
+
+  - Ex.: `","`, `";"`, `"\t"`.
+
+- The names of the columns to read.
+- The number of rows to read.
+
+:::
+
+::: {.column width="50%"}
+
+Read the first 10 lines of `myfile.csv`
+
+```r
+read_csv("myfile.csv", n_max = 10)
+```
+
+:::
+
+:::
+
+## Exporting data
+
+Similarly, exporting a data frame into a file can be done using: `write_*()`.
+
+:::: {.r-fit-text}
+::: {.code}
+
+write\_\*([\<dataframe\>]{.fragment .highlight-orange}, [\"file\"]{.fragment .highlight-pastel})
+
+:::
+::::
+
+. . .
+
+```r
+write_csv(df, "/path/to/myfile.csv")
+write_csv2(df, "/path/to/myfile.csv")
+write_tsv(df, "/path/to/myfile.tsv")
+write_delim(df, "/path/to/myfile.tab")
+```
+
+## Exporting data
+
+For example, you could export the `mtcars` data frame in tab-delimited and comma-delimited files on your desktop:
+
+```r
+write_delim(mtcars, "~/Desktop/mtcars.txt")
+write_delim(mtcars, "~/Desktop/mtcars.txt", delim = "---") # Don't do that!
+write_csv(mtcars, "~/Desktop/mtcars.csv")
+```
+
+## Data manipulation
+
+> It is often said that 80% of data analysis is spent on cleaning and preparing data. And it's not just a first step, but it must be repeated many times over the course of analysis as new problems come to light or new data is collected.
+
+- Two main characteristics of good data manipulation:
+  - **speed** (results are returned in reasonable time)
+  - **elegance** (easy to use and understand what is going on)
+
+## The tidyverse
+
+> The tidyverse is an opinionated collection of R packages designed for data science. All packages share an underlying design philosophy, grammar, and data structures.
+
+## The tidyverse
+
+The tidyverse provides a set of packages which provides flexible tools for data manipulation.
+
+::: {.center-align}
+![](img/tidyverse_logo.png){width=200}
+:::
+
+::: {.center-align}
+![](img/dplyr_logo.png){width=200} ![](img/tidyr_logo.png){width=200} ![](img/readr_logo.png){width=200} ![](img/readxl_logo.png){width=200} ![](img/ggplot2_logo.png){width=200} ![](img/stringr_logo.png){width=200} ![](img/lubridate_logo.png){width=200}
+:::
+
+## The tidyverse
+
+The package is not included in the base installation of R.
+
+```r
+# Install the tidyverse packages
+install.packages("tidyverse")
+```
+
+```r
+# Load all the packages included in tidyverse
+library(tidyverse)
+```
+
+You can refer to the [cheat sheets](https://posit.co/resources/cheatsheets/) for an overview of the package's functions.
+
+## Test
+
+| **Function**         | **Definition**                                                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `filter(df, ...)`    | Select a subset of the rows of a data frame.                                                                           |
+| `arrange(df, ...)`   | Reorder rows of a data frame.                                                                                          |
+| `select(df, ...)`    | Select columns of a data frame.                                                                                        |
+| `mutate(df, ...)`    | Add or modify columns in a data frame.                                                                                 |
+| `summarise(df, ...)` | Summarize a data frame into a single row. This function is very helpful in combination with the `group_by()` function. |
+| `group_by(df, ...)`  | Group a data frame based on the specified columns.                                                                     |
+| `*_join(df, ...)`    | Join/merge two data frames.                                                                                            |
+
+: Useful functions in `dplyr` / `tidyr` {tbl-colwidths="[25,75]"}
+
+# Five common issues with messy data {background-color="#272e33"}
+
+::: {.center-align}
+The Sweet Scoops Ice Cream Co.
+:::
+
+![Photo by [Roman Odintsov](https://www.pexels.com/photo/gelato-ice-creams-on-trays-5061033/) on Pexels](img/pexels-roman-odintsov-5061033.jpg){.r-stretch}
+
+## Meet Sweet Scoops 🍦
+
+::: {.columns}
+
+::: {.column width=55%}
+
+- Sweet Scoops operates two stores:
+  - one `downtown` and one `beachside`
+
+- Each store manager exports their own monthly sales in a separate CSV file.
+  - `downtown` → `sales_downtown.csv`
+  - `beachside` → `sales_beachside.csv`
+
+:::
+
+::: {.column width=45%}
+
+![Photo by [Angel Homero](https://www.pexels.com/photo/scenic-coastal-beach-in-ericeira-portugal-32246509/){target="\_blank"} on Pexels](img/pexels-angel-homero-480835916-32246509.jpg){width=70%}
+
+:::
+
+:::
+
+## Data dictionary
+
+This dataset contains monthly sales data for Sweet Scoops ice cream shops.
+
+```{webr}
+#| results: asis
+#| context: output
+#|label: show-sales-beachside
+read_csv("sales_beachside.csv") |>
+  select(store, manager, address, flavor_size, metric, Jan:Apr) |>
+  head(4) |>
+  show_table(font_size = 24)
+```
+
+. . .
+
+| Column        | Description                                                 |
+| ------------- | ----------------------------------------------------------- |
+| `store`       | Store name                                                  |
+| `manager`     | Store manager                                               |
+| `address`     | Store address                                               |
+| `flavor_size` | Flavor and size, combined (e.g. `vanilla-small`)            |
+| `metric`      | Type of value reported: `revenue` (💰) or `units_sold` (🍦) |
+| `Jan` → `Apr` | Monthly value for the metric                                |
+
+</br>
+
+This dataset hides all [**5 classic tidy data problems**](https://tidyr.tidyverse.org/articles/tidy-data.html).
+
+## Get the data
+
+- [sales_beachside.csv](https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data/sales_beachside.csv){target="_blank"}
+- [sales_downtown.csv](https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data/sales_downtown.csv){target="_blank"}
+
+Right-click → _Save link as..._ and save them in your project folder.
+
+## Problem #1: [one type of observation, many tables]{.mistake}
+
+- Each shop manager exports their own report in a separate CSV file.
+  - The data is split into two tables, one for each store.
+
+```{webr}
+#| label: raw-files
+#| context: setup
+
+files <- c(
+  "sales_beachside.csv",
+  "sales_downtown.csv"
+)
+```
+
+:::: {.columns}
+
+::: {.column width=50%}
+
+`sales_beachside.csv`
+
+```{webr}
+#| results: asis
+#| context: output
+#|label: show-beachside-sales
+
+read_csv(files[1]) |>
+  select(store, flavor_size, metric, Jan:Apr) |>
+  head(8) |>
+  show_table(font_size = 22) |>
+  tab_options(table.layout = "fixed")
+```
+
+:::
+
+::: {.column width=50%}
+
+`sales_downtown.csv`
+
+```{webr}
+#| results: asis
+#| context: output
+#|label: show-downtown-sales
+
+read_csv(files[2]) |>
+  select(store, flavor_size, metric, Jan:Apr) |>
+  head(8) |>
+  show_table(font_size = 22) |>
+  tab_options(table.layout = "fixed")
+```
+
+:::
+
+::::
+
+## Fix #1: [one type of observation, many tables]{.fix-label}
+
+::: {.fix}
+Combine/stack them into a single table before doing anything else.
+:::
+
+```{webr}
+#| results: asis
+#|label: combine-files
+#| context: output
+
+raw <- read_csv(files)
+
+raw |>
+  slice_head(n = 5, by = store) |>
+  show_table() |>
+  tab_style(
+    style = cell_fill(color = "#d5518133"),
+    locations = cells_body(rows = store == "Sweet Scoops - Beachside")
+  ) |>
+  tab_style(
+    style = cell_fill(color = "#3987e533"),
+    locations = cells_body(rows = store == "Sweet Scoops - Downtown")
+  )
+```
+
+::: {.medium .center-align}
+[■]{style="color: #d55181;"} `sales_beachside.csv` &nbsp;&nbsp; [■]{style="color: #3987e5;"} `sales_downtown.csv`
+:::
+
+## Fix #1: [stack the files with `read_csv()`]{.fix-label}
+
+`read_csv()` can read multiple files at once, if they share the same structure
+
+```{=html}
+<div class="code schema">read_csv(<span class="fragment highlight-orange" data-fragment-index="1">&lt;files&gt;</span>)  <span class="fragment schema-comment" data-fragment-index="1"># here: files (2 CSV files, stacked)</span></div>
+```
+
+## Fix #1: [stack the files with `read_csv()`]{.fix-label}
+
+```{webr}
+# Create a vector of file names to read
+files <- c("sales_beachside.csv", "sales_downtown.csv")
+
+# Read the files and stack them into a single data frame
+raw <- read_csv(files)
+
+raw
+```
+
+## Problem #2: [column headers are values]{.mistake}
+
+`Jan`, `Feb`, `Mar`, `Apr` are values of a `month` variable, not variables themselves
+
+```{webr}
+#| results: asis
+#|label: show-raw
+#| context: output
+raw |>
+  head(14) |>
+  show_table() |>
+  tab_style(
+    style = cell_fill(color = "#3987e533"),
+    locations = cells_body(columns = c("Jan", "Feb", "Mar", "Apr"))
+  )
+```
+
+## Fix #2: [column headers are values]{.fix-label}
+
+::: {.fix}
+Pivot the table, add two new columns `month` and `value`
+:::
+
+```{webr}
+#| results: asis
+#|label: pivot-longer
+#| context: output
+
+tidy_month <- raw |>
+  pivot_longer(
+    cols = Jan:Apr,
+    names_to = "month",
+    values_to = "value"
+  )
+
+tidy_month |>
+  head(10) |>
+  show_table() |>
+  tab_style(
+    style = cell_fill(color = "#3987e533"),
+    locations = cells_body(columns = c("month", "value"))
+  )
+```
+
+## Fix #2: [pivot longer with `pivot_longer()`]{.fix-label}
+
+`pivot_longer()` turns columns into rows: column **names** become values of a new column.
+
+```{=html}
+<div class="code schema">pivot_longer(
+  <span class="fragment highlight-orange" data-fragment-index="1">&lt;data&gt;</span>,                          <span class="fragment schema-comment" data-fragment-index="1"># here: raw</span>
+  cols = <span class="fragment highlight-pastel" data-fragment-index="2">&lt;columns to pivot&gt;</span>,       <span class="fragment schema-comment" data-fragment-index="2"># here: Jan:Apr</span>
+  names_to = <span class="fragment highlight-yellow" data-fragment-index="3">&lt;new names column&gt;</span>,   <span class="fragment schema-comment" data-fragment-index="3"># here: "month"</span>
+  values_to = <span class="fragment highlight-purple" data-fragment-index="4">&lt;new values column&gt;</span>  <span class="fragment schema-comment" data-fragment-index="4"># here: "value"</span>
+)</div>
+```
+
+## Fix #2: [pivot longer with `pivot_longer()`]{.fix-label}
+
+```{webr}
+tidy_month <- raw |>
+  pivot_longer(
+    cols = Jan:Apr,
+    names_to = "month",
+    values_to = "value"
+  )
+
+tidy_month
+```
+
+## Problem #3: [multiple variables in one column]{.mistake}
+
+`flavor_size` packs both the **flavor** _and_ the **size** into a single column
+
+```{webr}
+#| results: asis
+#|label: distinct-flavor-size
+#| context: output
+tidy_month |>
+  distinct(flavor_size) |>
+  head(6) |>
+  show_table()
+```
+
+## Fix #3: [multiple variables in one column]{.fix-label}
+
+::: {.fix}
+Separate the `flavor_size` column into `flavor` and `size`
+:::
+
+```{webr}
+#| results: asis
+#|label: separate
+#| context: output
+
+tidy_flavor <- tidy_month |>
+  separate_wider_delim(
+    flavor_size,
+    delim = "-",
+    names = c("flavor", "size")
+  )
+
+tidy_flavor |>
+  head(10) |>
+  show_table() |>
+  tab_style(
+    style = cell_fill(color = "#3987e533"),
+    locations = cells_body(columns = c("flavor", "size"))
+  )
+```
+
+## Fix #3: [split a column with `separate_wider_delim()`]{.fix-label}
+
+`separate_wider_delim()` splits one column into several columns, using a delimiter.
+
+```{=html}
+<div class="code schema">separate_wider_delim(
+  <span class="fragment highlight-orange" data-fragment-index="1">&lt;data&gt;</span>,               <span class="fragment schema-comment" data-fragment-index="1"># here: tidy_month</span>
+  <span class="fragment highlight-pastel" data-fragment-index="2">&lt;column to split&gt;</span>,    <span class="fragment schema-comment" data-fragment-index="2"># here: flavor_size</span>
+  delim = <span class="fragment highlight-yellow" data-fragment-index="3">&lt;delimiter&gt;</span>,  <span class="fragment schema-comment" data-fragment-index="3"># here: "-"</span>
+  names = <span class="fragment highlight-purple" data-fragment-index="4">&lt;new names&gt;</span>   <span class="fragment schema-comment" data-fragment-index="4"># here: c("flavor", "size")</span>
+)</div>
+```
+
+## Fix #3: [split a column with `separate_wider_delim()`]{.fix-label}
+
+```{webr}
+tidy_flavor <- tidy_month |>
+  separate_wider_delim(
+    flavor_size,
+    delim = "-",
+    names = c("flavor", "size")
+  )
+
+tidy_flavor
+```
+
+## Problem #4: [variables in both rows and columns]{.mistake}
+
+`metric` holds variable names (`revenue`, `units_sold`) as row values
+
+::: {.fragment .reveal-cell-fill}
+:::
+
+```{webr}
+#| results: asis
+#|label: show-tidy-flavor
+#| context: output
+tidy_flavor |>
+  head(8) |>
+  show_table() |>
+  tab_style(
+    style = cell_fill(color = "#3987e533"),
+    locations = cells_body(rows = month == "Jan")
+  )
+```
+
+## Fix #4: [variables in both rows and columns]{.fix-label}
+
+:::{.fix}
+Pivot wider: turn `metric` values into `revenue` and `units_sold` columns
+:::
+
+::: {.fragment .reveal-cell-fill}
+:::
+
+```{webr}
+#| results: asis
+#|label: pivot-wider
+#| context: output
+
+tidy_metric <- tidy_flavor |>
+  pivot_wider(
+    names_from = metric,
+    values_from = value
+  )
+
+tidy_metric |>
+  head(10) |>
+  show_table() |>
+  tab_style(
+    style = cell_fill(color = "#3987e533"),
+    locations = cells_body(
+      rows = month == "Jan" & flavor == "vanilla" & size == "small"
+    )
+  )
+```
+
+## Fix #4: [pivot wider with `pivot_wider()`]{.fix-label}
+
+`pivot_wider()` is the opposite of `pivot_longer()`: values of a column become new **columns**.
+
+```{=html}
+<div class="code schema">pivot_wider(
+  <span class="fragment highlight-orange" data-fragment-index="1">&lt;data&gt;</span>,                        <span class="fragment schema-comment" data-fragment-index="1"># here: tidy_flavor</span>
+  names_from = <span class="fragment highlight-pastel" data-fragment-index="2">&lt;names column&gt;</span>,   <span class="fragment schema-comment" data-fragment-index="2"># here: metric</span>
+  values_from = <span class="fragment highlight-yellow" data-fragment-index="3">&lt;values column&gt;</span>  <span class="fragment schema-comment" data-fragment-index="3"># here: value</span>
+)</div>
+```
+
+## Fix #4: [pivot wider with `pivot_wider()`]{.fix-label}
+
+```{webr}
+tidy_metric <- tidy_flavor |>
+  pivot_wider(
+    names_from = metric,
+    values_from = value
+  )
+
+tidy_metric
+```
+
+## Problem #5: [multiple observational units, one table]{.mistake}
+
+`manager` and `address` describe the _store_, not the _sale_, they are repeated on every single row
+
+```{webr}
+#| results: asis
+#|label: show-multiple-observational-units
+#| context: output
+tidy_metric |>
+  select(store, manager, address, flavor, size, month) |>
+  head(12) |>
+  show_table()
+```
+
+## Fix #5: [multiple observational units, one table]{.fix-label}
+
+::: {.fix}
+Split into two tables, one per observational unit, linked by `store`.
+:::
+
+```{webr}
+#| label: split-tables
+#| context: setup
+
+stores <- tidy_metric |>
+  distinct(store, manager, address)
+
+sales <- tidy_metric |>
+  select(store, flavor, size, month, revenue, units_sold)
+```
+
+:::: {.columns}
+
+::: {.column width=50%}
+
+`stores.csv`
+
+```{webr}
+#| results: asis
+#|label: show-stores-table
+#| context: output
+
+stores |>
+  show_table(font_size = 20) |>
+  tab_options(table.layout = "fixed") |>
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_body(columns = store)
+  )
+```
+
+:::
+
+::: {.column width=50%}
+
+`sales.csv`
+
+```{webr}
+#| results: asis
+#| label: show-sales-table
+#| context: output
+
+sales |>
+  head(8) |>
+  show_table(font_size = 20) |>
+  tab_options(table.layout = "fixed") |>
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_body(columns = store)
+  )
+```
+
+:::
+
+::::
+
+## Fix #5: [split the table with `distinct()` and `select()`]{.fix-label}
+
+```{=html}
+<div class="code schema">distinct(<span class="fragment highlight-orange" data-fragment-index="1">&lt;data&gt;</span>, <span class="fragment highlight-pastel" data-fragment-index="2">&lt;columns&gt;</span>)  <span class="fragment schema-comment" data-fragment-index="2"># unique rows: one per store</span>
+select(<span class="fragment highlight-orange" data-fragment-index="1">&lt;data&gt;</span>, <span class="fragment highlight-pastel" data-fragment-index="2">&lt;columns&gt;</span>)    <span class="fragment schema-comment" data-fragment-index="2"># keep columns: one row per sale</span></div>
+```
+
+## Fix #5: [split the table with `distinct()`]{.fix-label}
+
+```{webr}
+stores <- tidy_metric |>
+  distinct(store, manager, address)
+
+stores
+```
+
+## Fix #5: [split the table with `select()`]{.fix-label}
+
+```{webr}
+sales <- tidy_metric |>
+  select(store, flavor, size, month, revenue, units_sold)
+
+sales
+```
+
+## Fix #5: [split the table with `select()`]{.fix-label}
+
+Same as before, but using negation. This can be done by unselecting columns with `-`.
+
+```{webr}
+sales <- tidy_metric |>
+  select(-manager, -address)
+
+sales
+```
+
+## Outliers
+
+Now that we have tidy data, it becomes easier to explore the data. For example, lets make an histogram using the `revenue` column.
+
+```{webr}
+sales |>
+  ggplot(aes(x = revenue)) +
+  geom_histogram()
+```
+
+## Questions?

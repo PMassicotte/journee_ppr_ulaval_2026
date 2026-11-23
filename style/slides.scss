@@ -1,0 +1,571 @@
+/*-- scss:defaults --*/
+
+// Everforest Dark Medium palette
+// bg:      #2d353b   bg_hard: #272e33   bg1: #374145   bg2: #3d484d
+// bg3:     #475258   bg4:     #4f585e   bg5: #56635f
+// fg:      #d3c6aa   red:     #e67e80   orange: #e69875  yellow: #dbbc7f
+// green:   #a7c080   aqua:    #83c092   blue:   #7fbbb3  purple: #d699b6
+// grey0:   #7a8478   grey1:   #859289   grey2:  #9da9a0
+
+// Fonts
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;600;700;600&display=swap");
+
+$font-family-sans-serif: "Montserrat", sans-serif;
+$presentation-heading-font: "Baloo 2", sans-serif;
+
+$h1-font-size: 4.6rem !default;
+
+// Everforest accent colors
+$theme-orange: #e69875;
+$theme-yellow: #dbbc7f;
+$theme-green: #a7c080;
+$theme-aqua: #83c092;
+$theme-blue: #7fbbb3;
+$theme-purple: #d699b6;
+$theme-red: #e67e80;
+
+$bg: #2d353b;
+$bg-hard: #272e33;
+$bg3: #475258;
+$fg: #d3c6aa;
+$grey1: #859289;
+$grey2: #b5bfb8;
+
+$black: $bg;
+$white: $fg;
+
+/*-- scss:rules --*/
+
+:root {
+  --r-background-color: #2d353b;
+  --r-main-font: "Montserrat", sans-serif;
+  --r-main-font-size: 50px;
+  --r-main-color: #d3c6aa;
+  --r-block-margin: 12px;
+  --r-heading-margin: 0 0 12px 0;
+  --r-heading-font: "Baloo 2", sans-serif;
+  --r-heading-color: #a7c080;
+  --r-heading-line-height: 1.2;
+  --r-heading-letter-spacing: normal;
+  --r-heading-text-transform: none;
+  --r-heading-text-shadow: none;
+  --r-heading-font-weight: 700;
+  --r-heading1-text-shadow: none;
+  --r-heading1-size: 3em;
+  --r-heading2-size: 1.8em;
+  --r-heading3-size: 1.3em;
+  --r-heading4-size: 1em;
+  --r-code-font: "Fira Code", monospace;
+  --r-link-color: #7fbbb3;
+  --r-link-color-dark: #83c092;
+  --r-link-color-hover: #a7c080;
+  --r-selection-background-color: #d699b6;
+  --r-selection-color: #2d353b;
+}
+
+// title slide
+#title-slide .title {
+  color: $theme-green;
+  font-weight: bold;
+  text-align: center;
+  font-family: "Baloo 2", sans-serif;
+}
+
+#title-slide .quarto-title-authors {
+  color: $fg;
+  text-align: left;
+}
+
+.reveal .quarto-title-block .quarto-title-authors {
+  display: flex;
+  justify-content: left;
+}
+
+.reveal .quarto-title-block .quarto-title-authors .quarto-title-author {
+  padding-left: 0;
+}
+
+.reveal .slides section.slide.level2.center:not(#title-slide) {
+  top: 0 !important;
+}
+
+// section title slide
+.reveal h1 {
+  font-family: "Baloo 2", sans-serif;
+  color: $theme-green;
+}
+
+.reveal h2 {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 2em;
+  color: $theme-green;
+}
+
+/* Highlighted phrase inside a heading, e.g. "Common mistake #1: [date format]{.mistake}" */
+.reveal h2 .mistake {
+  color: $theme-orange;
+}
+
+/* Highlighted phrase inside a heading, e.g. "Fix #1: [column headers are values]{.fix-label}" */
+.reveal h2 .fix-label {
+  color: $theme-aqua;
+}
+
+.reveal[data-navigation-mode="linear"] .title-slide h1 {
+  font-size: 3em;
+  font-family: "Baloo 2", sans-serif;
+  text-align: center;
+  font-weight: bold;
+  color: $theme-green;
+}
+
+// table
+.reveal table {
+  font-size: 0.75em;
+}
+
+.reveal div.qwebr-output-code-area pre:has(table) {
+  white-space: normal;
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+
+  > div,
+  div:has(> table) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  code {
+    display: block;
+    white-space: normal;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: normal;
+  }
+
+  table {
+    margin-top: 0 !important;
+  }
+}
+
+// blockquote
+.reveal blockquote {
+  color: $grey2;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  box-shadow: none;
+  font-size: 0.75em;
+}
+
+/*-- scss:rules --*/
+.reveal table {
+  font-size: 0.75em;
+}
+
+// sizes
+.medium {
+  font-size: 0.9em;
+}
+
+// alignment
+.center-align {
+  text-align: center;
+}
+
+/* Links */
+.reveal a[href] {
+  text-decoration: none;
+  background-image: linear-gradient(to right, $theme-blue, $theme-blue);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 4px;
+  padding-bottom: 1px;
+}
+
+.sourceCode a[href] {
+  text-decoration: none;
+  background-image: none;
+  color: inherit;
+}
+
+/* Code blocks */
+.reveal pre,
+.reveal pre.sourceCode,
+.reveal pre.numberSource,
+.reveal .code-copy-outer-scaffold,
+.reveal .sourceCode {
+  max-height: none !important;
+  overflow: visible !important;
+  font-family: Fira Code;
+}
+
+.reveal code {
+  font-size: 1em;
+  font-weight: bold;
+  line-height: 1.2em;
+  border-radius: 8px;
+  padding: 1px 4px;
+  color: $theme-yellow;
+  background-color: $bg3;
+}
+
+/* Fragment highlights */
+.reveal .slides section {
+  .fragment.highlight-orange,
+  .fragment.highlight-pastel {
+    opacity: 1;
+    visibility: inherit;
+  }
+
+  .fragment.highlight-pastel.visible {
+    background-color: $theme-aqua;
+    color: $bg-hard;
+    padding: 0;
+    border-radius: 50px;
+  }
+
+  .fragment.highlight-orange.visible {
+    background-color: $theme-orange;
+    color: $bg-hard;
+    padding: 0;
+    border-radius: 50px;
+  }
+
+  /* Invisible marker fragment: fades in a gt tab_style() cell_fill() highlight
+     on the immediately following chunk output when advanced to */
+  .fragment.reveal-cell-fill {
+    height: 0;
+    margin: 0;
+    opacity: 1;
+    overflow: hidden;
+    visibility: inherit;
+  }
+
+  .fragment.reveal-cell-fill
+    + .cell
+    td[style*="background-color: rgba(57,135,229,0.2)"] {
+    background-color: transparent !important;
+    transition: background-color 0.8s ease;
+  }
+
+  .fragment.reveal-cell-fill.visible
+    + .cell
+    td[style*="background-color: rgba(57,135,229,0.2)"] {
+    background-color: rgba(57, 135, 229, 0.2) !important;
+  }
+
+  .fragment.reveal-cell-fill
+    + .cell
+    td[style*="background-color: rgba(127,187,179,0.2)"] {
+    background-color: transparent !important;
+    transition: background-color 0.8s ease;
+  }
+
+  .fragment.reveal-cell-fill.visible
+    + .cell
+    td[style*="background-color: rgba(127,187,179,0.2)"] {
+    background-color: rgba(127, 187, 179, 0.2) !important;
+  }
+}
+
+/* Center stretched images/videos (r-stretch sets explicit px width, so it needs margin:auto to center) */
+.reveal .slides section > img.r-stretch,
+.reveal .slides section > video.r-stretch {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Punchline sentences statement slides with emphasized keywords */
+.reveal .punchline {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.4em;
+  color: $grey2;
+  text-align: center;
+}
+
+.reveal .punchline .punch {
+  font-size: 1.6em;
+  font-weight: 700;
+  color: $theme-orange;
+}
+
+/* Emphasized text — yellow highlighter with dark text */
+.emphasize {
+  background-color: $theme-yellow;
+  color: $bg-hard;
+  padding: 1px 4px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Captions */
+.reveal .slide figure > figcaption,
+.reveal .slide img.stretch + p.caption,
+.reveal .slide img.r-stretch + p.caption {
+  font-size: 0.8em;
+  font-weight: 300;
+  text-align: center;
+  color: $fg;
+}
+
+/* Aside / footnotes
+   Flows after the slide content instead of being absolutely bottom-pinned:
+   with .center slides the section height is content-driven, so a fixed
+   "bottom: 20px" lands at the bottom of the content itself and overlaps
+   the last element (e.g. a tall callout) instead of sitting below it. */
+.reveal .slide aside,
+.reveal .slide div.aside {
+  position: static;
+  margin-top: 1em;
+  font-size: 0.6em;
+  color: $grey1;
+}
+
+/* Footer / slide number / menu button links */
+.reveal .footer a[href],
+.slide-number a[href],
+.slide-menu-button a[href] {
+  background-image: none;
+  text-decoration: none;
+  color: $theme-yellow;
+  font-size: 1.2em;
+}
+
+/* Date on title slide */
+.date {
+  color: $grey1;
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+/* Subtitle on title slide */
+#title-slide .subtitle,
+div.reveal div.slides section.quarto-title-block .subtitle {
+  font-style: italic;
+  font-weight: bolder;
+  color: $grey2;
+}
+
+/* Author on title slide */
+.reveal .quarto-title-block .quarto-title-authors .quarto-title-author {
+  color: $grey1;
+}
+
+/* Vertical spacing between paragraphs */
+.spaced p {
+  margin-bottom: 1.2em;
+}
+
+/* Good/bad example cards — e.g. contrasting a wrong vs. right value on a "Mistake" slide */
+.reveal .good-example,
+.reveal .bad-example {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.25em 0 0.6em;
+  padding: 0.3em 0.8em;
+  border-radius: 10px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 0.85em;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+
+  &::before {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2em;
+    height: 1.2em;
+    border-radius: 50%;
+    font-size: 0.75em;
+    font-weight: bold;
+    line-height: 1;
+    color: $bg-hard;
+  }
+}
+
+.reveal .good-example {
+  background: linear-gradient(
+    135deg,
+    rgba($theme-green, 0.22),
+    rgba($theme-green, 0.06)
+  );
+  border: 1px solid rgba($theme-green, 0.4);
+
+  &::before {
+    content: "✓";
+    background-color: $theme-green;
+  }
+
+  code {
+    color: $theme-green;
+    background-color: rgba($bg-hard, 0.55);
+  }
+}
+
+.reveal .bad-example {
+  background: linear-gradient(
+    135deg,
+    rgba($theme-red, 0.22),
+    rgba($theme-red, 0.06)
+  );
+  border: 1px solid rgba($theme-red, 0.4);
+
+  &::before {
+    content: "✗";
+    background-color: $theme-red;
+  }
+
+  code {
+    color: $theme-red;
+    background-color: rgba($bg-hard, 0.55);
+  }
+}
+
+/* Fix statement card — the solution/action stated after a "## fix" heading, based on .good-example but without the icon badge */
+.reveal .fix {
+  margin: 0.25em 0 0.6em;
+  padding: 0.5em 1em;
+  border-radius: 10px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.15em;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  background: linear-gradient(
+    135deg,
+    rgba($theme-aqua, 0.22),
+    rgba($theme-aqua, 0.06)
+  );
+  border: 1px solid rgba($theme-aqua, 0.4);
+
+  code {
+    color: $theme-aqua;
+    background-color: rgba($bg-hard, 0.55);
+  }
+}
+
+/* Decreasing emphasis for a YYYY-MM-DD breakdown — most significant first */
+.reveal .date-yyyy {
+  font-size: 1.3em;
+  font-weight: bold;
+}
+.reveal .date-mm {
+  font-size: 1em;
+}
+.reveal .date-dd {
+  font-size: 0.8em;
+  color: $grey2;
+}
+
+/* Callouts */
+// Important (red)
+.reveal .callout.callout-important {
+  border-left-color: $theme-red !important;
+}
+.reveal .callout.callout-important .callout-title {
+  background-color: rgba($theme-red, 0.15) !important;
+  color: $theme-red !important;
+}
+.reveal .callout.callout-important .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="fill: %23e67e80" class="bi bi-exclamation-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/></svg>') !important;
+}
+
+// Note (blue)
+.reveal .callout.callout-note {
+  border-left-color: $theme-blue !important;
+}
+.reveal .callout.callout-note .callout-title {
+  background-color: rgba($theme-blue, 0.15) !important;
+  color: $theme-blue !important;
+}
+.reveal .callout.callout-note .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="fill: %237fbbb3" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>') !important;
+}
+
+.code {
+  font-family: "JetBrains Mono", monospace;
+  color: #fdf6e3;
+  font-weight: bold;
+}
+
+.background-pastel {
+  background-color: $theme-aqua;
+  color: $bg-hard;
+  border-radius: 50px;
+  padding: 2px 10px;
+}
+
+/* Extra fragment highlight colours for function "schema" slides */
+.reveal .slides section {
+  .fragment.highlight-yellow,
+  .fragment.highlight-purple {
+    opacity: 1;
+    visibility: inherit;
+  }
+
+  .fragment.highlight-yellow.visible {
+    background-color: $theme-yellow;
+    color: $bg-hard;
+    border-radius: 50px;
+  }
+
+  .fragment.highlight-purple.visible {
+    background-color: $theme-purple;
+    color: $bg-hard;
+    border-radius: 50px;
+  }
+}
+
+.background-orange,
+.background-yellow,
+.background-purple {
+  color: $bg-hard;
+  border-radius: 50px;
+  padding: 2px 10px;
+}
+
+.background-orange {
+  background-color: $theme-orange;
+}
+
+.background-yellow {
+  background-color: $theme-yellow;
+}
+
+.background-purple {
+  background-color: $theme-purple;
+}
+
+/* Function "schema" block (raw HTML div, whitespace preserved) */
+.reveal .schema {
+  white-space: pre;
+  font-size: 0.85em;
+  line-height: 1.6;
+  margin: 0.5em 0 0.8em;
+  padding: 0.4em 0.8em;
+  background-color: $bg-hard;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* Inline "# here: ..." comments inside a function schema, revealed with each argument */
+.reveal .schema .schema-comment {
+  color: $grey1;
+  font-style: italic;
+  font-weight: normal;
+}

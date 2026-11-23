@@ -1,0 +1,13 @@
+store,manager,address,flavor_size,metric,Jan,Feb,Mar,Apr
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,vanilla-small,revenue,180,200,260,340
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,vanilla-small,units_sold,60,66,86,113
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,vanilla-large,revenue,300,330,410,520
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,vanilla-large,units_sold,75,82,102,130
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,chocolate-small,revenue,170,185,235,300
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,chocolate-small,units_sold,56,61,78,100
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,chocolate-large,revenue,290,310,380,470
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,chocolate-large,units_sold,72,77,95,117
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,mint_choc_chip-small,revenue,140,150,200,270
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,mint_choc_chip-small,units_sold,46,50,66,90
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,mint_choc_chip-large,revenue,230,250,320,410
+Sweet Scoops - Beachside,Jordan Reyes,88 Shore Ave,mint_choc_chip-large,units_sold,57,62,80,102

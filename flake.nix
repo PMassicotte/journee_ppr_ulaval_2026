@@ -129,6 +129,7 @@
           cli
           fs
           tidyverse
+          gt
         ];
 
         rPackageList = ideRPackages ++ quartoRPackages ++ projectRPackages;
