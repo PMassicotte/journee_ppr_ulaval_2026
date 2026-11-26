@@ -4,6 +4,7 @@ subtitle: "Introduction to data cleaning with R"
 date: 2026-12-02
 lang: fr
 engine: markdown
+author: "Philippe Massicotte"
 format:
   revealjs:
     fig-dpi: 300
@@ -22,6 +23,11 @@ webr:
 filters:
   - webr
 ---
+
+# Outlines
+
+- Rapid introduction to R
+- How to clean data with R
 
 # Quick Introduction to R
 
@@ -85,15 +91,7 @@ registerS3method(
 )
 ```
 
-## What is R
-
-- R is a statistical programming language ...
-- xxx packages on CRAN
-- Very good plotting capabilities
-
 ## Why using R
-
-During this course we will focus on R.
 
 - It is a free software!
 
@@ -108,6 +106,8 @@ During this course we will focus on R.
 - Packages and active development (25 000+ packages available on CRAN).
 
 ## RStudio interface
+
+[Downtown RStudio](https://posit.co/downloads)
 
 ![](img/rstudio.png){fig-align="center" width=50% fig-alt="RStudio interface and its main components"}
 
@@ -125,6 +125,8 @@ In its simplest form, R can be used as a calculator.
 
 . . .
 
+We can also use R built-in functions like `log()` and `sin()`.
+
 ```{webr}
 2 + log(2)
 sin(pi / 2) # pi is a predefined constant in R
@@ -137,13 +139,15 @@ Printed results are interesting, but not very useful if we can not reuse them.
 > In R, two operators (**=** , **<-** ) can be used to assign a value to a variable. However, by convention **<-** is preferred. In RStudio, use keys **alt + -** to automatically insert the **<-** symbol.
 
 ```{webr}
+# Assign the value 120 to a new variable name `x`
 x <- 120
 
 # Typing the name of the variable will print its value
 x
 
-x <- "hi"
-x
+# A character variable
+my_variable <- "hi"
+my_variable
 ```
 
 ## Variable names
@@ -178,6 +182,7 @@ What is the class of `x`?
 
 ```{webr}
 x <- "2015-05-24"
+class(x)
 ```
 
 <br>
@@ -197,8 +202,9 @@ class(x)
 
 ## Vectors
 
-> - Vectors are arrays of successive elements. Elements of a vector can be, for example: **numeric**, **character**, **logical**, **date**.
-> - Vectors are created using the `c()` function with `,` used to separate elements.
+- Vectors are arrays of successive elements. Elements of a vector can be, for example: **numeric**, **character**, **logical**, **date**.
+
+- Vectors are created using the `c()` function with `,` used to separate elements.
 
 ```{webr}
 x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values
@@ -220,8 +226,9 @@ x <- c(1, "2", -3, "pi")
 
 ## Elements of vector
 
-> - Particular elements of a vector can be accessed using the **[]** operator.
-> - The first element of a vector is located at position 1.
+- Particular elements of a vector can be accessed using the **[]** operator.
+
+- The first element of a vector is located at position 1.
 
 ```{webr}
 x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values
@@ -311,7 +318,9 @@ x + y
 
 ## Missing values
 
-Missing values in R are represented by `NA` (not available). All operations performed on NA values will return the value `NA`.
+- Missing values in R are represented by `NA` (not available).
+
+- All operations performed on NA values will return the value `NA`.
 
 ```{webr}
 # Create a vector with one NA at the 4th position
@@ -320,7 +329,7 @@ x <- c(1, 2, 3, NA, 5)
 x + 1
 ```
 
-NA can be easily identified with the `is.na()` function.
+NA can be identified with the `is.na()` function.
 
 ```{webr}
 is.na(x)
@@ -439,10 +448,6 @@ my_first_r_function <- function(x, y, z) {
 # x = -3.141593, y = 0.9092974, z = 32
 my_first_r_function(-pi, sin(2), 32)
 ```
-
-## Quick-RStudio tip
-
-> To rapidly create a new function, start typing "fun" and press tab and select snippet.
 
 ## Required vs optional parameters
 
@@ -572,8 +577,10 @@ A data frame can be seen as a matrix with the difference that **columns (variabl
 
 ## Examples
 
+`mtcars` is a data frame included in R.
+
 ```{webr}
-# See the first 6 rows of the mtcars data frame (included in R)
+# See the first 6 rows of the mtcars data frame
 head(mtcars)
 ```
 
@@ -641,7 +648,9 @@ mtcars$cyl[1:10] # first 10 values of the vector named "cyl"
 
 ## CSV and Excel files
 
-I recommend using the `readr` and `readxl` libraries for reading CSV and Excel files. These two libraries are not installed by default.
+- While `mtcars` is included into R, it would be interesting to import some data.
+
+- I recommend using the `readr` and `readxl` libraries for reading CSV and Excel files. These two libraries are not installed by default.
 
 ::: {.center-align}
 ![](img/readr_logo.png){width=150} ![](img/readxl_logo.png){width=150}
@@ -662,12 +671,17 @@ mydata <- read_excel("/path/to/myfile.xls")
 mydata <- read_excel("/path/to/myfile.xlsx", sheet = 3)
 ```
 
+<br>
+<br>
+
 Reading csv files
 
 ```r
 library(readr) # Load the readr package
 mydata <- read_csv("/path/to/myfile.csv") # Read some data
 ```
+
+<br>
 
 Use `read_csv2()` if you are using CSV files produced with EU settings (`;` instead of `,` separator).
 
@@ -769,10 +783,6 @@ write_csv(mtcars, "~/Desktop/mtcars.csv")
 
 ## The tidyverse
 
-> The tidyverse is an opinionated collection of R packages designed for data science. All packages share an underlying design philosophy, grammar, and data structures.
-
-## The tidyverse
-
 The tidyverse provides a set of packages which provides flexible tools for data manipulation.
 
 ::: {.center-align}
@@ -790,16 +800,14 @@ The package is not included in the base installation of R.
 ```r
 # Install the tidyverse packages
 install.packages("tidyverse")
-```
 
-```r
 # Load all the packages included in tidyverse
 library(tidyverse)
 ```
 
 You can refer to the [cheat sheets](https://posit.co/resources/cheatsheets/) for an overview of the package's functions.
 
-## Test
+## Useful tidyverse functions
 
 | **Function**         | **Definition**                                                                                                         |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -833,6 +841,7 @@ The Sweet Scoops Ice Cream Co.
 - Each store manager exports their own monthly sales in a separate CSV file.
   - `downtown` → `sales_downtown.csv`
   - `beachside` → `sales_beachside.csv`
+  - [download the data files](https://tinyurl.com/donneesppr)
 
 :::
 
@@ -1029,7 +1038,7 @@ tidy_month |>
   )
 ```
 
-## Fix #2: [pivot longer with `pivot_longer()`]{.fix-label}
+## Fix #2: [pivot longer]{.fix-label}
 
 `pivot_longer()` turns columns into rows: column **names** become values of a new column.
 
@@ -1042,15 +1051,15 @@ tidy_month |>
 )</div>
 ```
 
-## Fix #2: [pivot longer with `pivot_longer()`]{.fix-label}
+## Fix #2: [pivot longer]{.fix-label}
 
 ```{webr}
-tidy_month <- raw |>
-  pivot_longer(
-    cols = Jan:Apr,
-    names_to = "month",
-    values_to = "value"
-  )
+tidy_month <- pivot_longer(
+  raw,
+  cols = Jan:Apr,
+  names_to = "month",
+  values_to = "value"
+)
 
 tidy_month
 ```
@@ -1080,12 +1089,12 @@ Separate the `flavor_size` column into `flavor` and `size`
 #|label: separate
 #| context: output
 
-tidy_flavor <- tidy_month |>
-  separate_wider_delim(
-    flavor_size,
-    delim = "-",
-    names = c("flavor", "size")
-  )
+tidy_flavor <- separate_wider_delim(
+  tidy_month,
+  flavor_size,
+  delim = "-",
+  names = c("flavor", "size")
+)
 
 tidy_flavor |>
   head(10) |>
@@ -1112,12 +1121,12 @@ tidy_flavor |>
 ## Fix #3: [split a column with `separate_wider_delim()`]{.fix-label}
 
 ```{webr}
-tidy_flavor <- tidy_month |>
-  separate_wider_delim(
-    flavor_size,
-    delim = "-",
-    names = c("flavor", "size")
-  )
+tidy_flavor <- separate_wider_delim(
+  tidy_month,
+  flavor_size,
+  delim = "-",
+  names = c("flavor", "size")
+)
 
 tidy_flavor
 ```
@@ -1188,11 +1197,11 @@ tidy_metric |>
 ## Fix #4: [pivot wider with `pivot_wider()`]{.fix-label}
 
 ```{webr}
-tidy_metric <- tidy_flavor |>
-  pivot_wider(
-    names_from = metric,
-    values_from = value
-  )
+tidy_metric <- pivot_wider(
+  tidy_flavor,
+  names_from = metric,
+  values_from = value
+)
 
 tidy_metric
 ```
@@ -1221,11 +1230,9 @@ Split into two tables, one per observational unit, linked by `store`.
 #| label: split-tables
 #| context: setup
 
-stores <- tidy_metric |>
-  distinct(store, manager, address)
+stores <- distinct(tidy_metric, store, manager, address)
 
-sales <- tidy_metric |>
-  select(store, flavor, size, month, revenue, units_sold)
+sales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)
 ```
 
 :::: {.columns}
@@ -1283,8 +1290,7 @@ select(<span class="fragment highlight-orange" data-fragment-index="1">&lt;data&
 ## Fix #5: [split the table with `distinct()`]{.fix-label}
 
 ```{webr}
-stores <- tidy_metric |>
-  distinct(store, manager, address)
+stores <- distinct(tidy_metric, store, manager, address)
 
 stores
 ```
@@ -1292,8 +1298,7 @@ stores
 ## Fix #5: [split the table with `select()`]{.fix-label}
 
 ```{webr}
-sales <- tidy_metric |>
-  select(store, flavor, size, month, revenue, units_sold)
+sales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)
 
 sales
 ```
@@ -1303,8 +1308,7 @@ sales
 Same as before, but using negation. This can be done by unselecting columns with `-`.
 
 ```{webr}
-sales <- tidy_metric |>
-  select(-manager, -address)
+sales <- select(tidy_metric, -manager, -address)
 
 sales
 ```

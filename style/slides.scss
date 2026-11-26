@@ -77,12 +77,12 @@ $white: $fg;
 
 #title-slide .quarto-title-authors {
   color: $fg;
-  text-align: left;
+  text-align: center;
 }
 
 .reveal .quarto-title-block .quarto-title-authors {
   display: flex;
-  justify-content: left;
+  justify-content: center;
 }
 
 .reveal .quarto-title-block .quarto-title-authors .quarto-title-author {
