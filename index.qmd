@@ -2,7 +2,7 @@
 title: "Journée PPR 2026"
 subtitle: "Introduction to data cleaning with R"
 date: 2026-12-02
-lang: fr
+lang: en
 engine: markdown
 author: "Philippe Massicotte"
 format:
@@ -49,7 +49,7 @@ filters:
 
 ::::
 
-# Outlines
+# Outline
 
 - Introduction to R
 - How to clean data with R
@@ -116,7 +116,7 @@ registerS3method(
 )
 ```
 
-## Why using R?
+## Why use R?
 
 - It is a free software!
 
@@ -124,15 +124,15 @@ registerS3method(
 
 - Has exceptional graphics capabilities (ideal for preparing scientific manuscripts).
 
-- Easy to develop your own functions (**automation**).
+- Easy to write your own functions (**automation**).
 
-- Allows to keep a trace on how analyzes have been done (**reproducible**).
+- Allows to keep track of how analyses were done (**reproducible**).
 
-- Packages and active development (25 000+ packages available on CRAN).
+- Packages and active development (20 000+ packages available on CRAN).
 
 ## RStudio interface
 
-[Downtown RStudio](https://posit.co/downloads)
+[Download RStudio](https://posit.co/downloads)
 
 ![](img/rstudio.png){fig-align="center" width=50% fig-alt="RStudio interface and its main components"}
 
@@ -160,7 +160,7 @@ sin(pi / 2) # pi is a predefined constant in R
 <br>
 
 ::: {.callout-note}
-We will see what are functions later, but for now, just know that they are a way to perform a specific task in R.
+We will see what functions are later, but for now, just know that they are a way to perform a specific task in R.
 :::
 
 ## Variables
@@ -208,7 +208,7 @@ In R the `#` symbol is used to add comments in the code. Everything after the `#
 
 - numeric: `12.3`, `pi`, `1`, etc.
 - character: `"a"`, `"text"`, `"long text with space"`
-- boolean/logical: `TRUE/1`, `FALSE/0`
+- boolean/logical: `TRUE`, `FALSE`
 - date: `2016-01-31` (use ISO format, large -> small)
 
 We can use the `class()` function to get the type of a variable.
@@ -267,6 +267,7 @@ What is the class of this vector?
 
 ```{webr}
 x <- c(1, "2", -3, "pi")
+class(x)
 ```
 
 ## Elements of vector
@@ -330,7 +331,7 @@ sin(x) # sin value of all elements of x
 
 ## Elements of vector
 
-Vectors and matrices of the same size can be operated on arithmetically, with the operations acting element-wise.
+Vectors of the same length can be operated on arithmetically, with the operations acting element-wise.
 
 ```{webr}
 x <- c(1, 3, 5, 1) # vector 1
@@ -369,7 +370,7 @@ x + y
 
 - Missing values in R are represented by `NA` (not available).
 
-- All operations performed on NA values will return the value `NA`.
+- Most operations performed on NA values will return the value `NA`.
 
 ```{webr}
 # Create a vector with one NA at the 4th position
@@ -390,7 +391,7 @@ Most R functions will return `NA` if such values are present in the data.
 
 ```{webr}
 x <- c(1, 2, 3, NA, 5)
-mean(x) # Will returns NA
+mean(x) # Will return NA
 ```
 
 <br>
@@ -433,26 +434,6 @@ We know what it does, but we do not know how it has been programmed internally.
 
 ![](img/function.svg){fig-align="center" width=60%}
 
-## Parameters order
-
-The order of the parameters passed to a function is **important**. There are two ways for passing parameters to a function.
-
-<br>
-
-### Unnamed approach
-
-```{webr}
-add(1, 2, 3) # R will automatically set x = 1, y = 2, z = 3
-```
-
-<br>
-
-### Named approach
-
-```{webr}
-add(x = 1, y = 2, z = 3) # The named approach is usually a better way
-```
-
 ## Structure of a function
 
 ```r
@@ -485,7 +466,7 @@ add(1, 2, 3)
 
 ## Your first R function
 
-We can also use functions withing function calls.
+We can also use functions within function calls.
 
 ```{webr}
 add <- function(x, y, z) {
@@ -498,6 +479,26 @@ add <- function(x, y, z) {
 
 # x = -3.141593, y = 0.9092974, z = 32
 add(-pi, sin(2), 32)
+```
+
+## Parameters order
+
+The order of the parameters passed to a function is **important**. There are two ways for passing parameters to a function.
+
+<br>
+
+### Unnamed approach
+
+```{webr}
+add(1, 2, 3) # R will automatically set x = 1, y = 2, z = 3
+```
+
+<br>
+
+### Named approach
+
+```{webr}
+add(z = 3, x = 1, y = 2) # Order does not matter when parameters are named
 ```
 
 ## Required vs optional parameters
@@ -550,7 +551,7 @@ add(1, 2, 1) # Same as x = 1, y = 2, z = 1
 ::: {.callout-note}
 One can see which parameters are required and which are optional by looking at the function definition. Optional parameters have default values.
 
-For example lets look at the documentation for the `rnorm()` [function](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Normal)
+For example, let's look at the documentation for the `rnorm()` [function](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Normal)
 :::
 
 ## Packages
@@ -618,7 +619,7 @@ Until now we have been working with simple data generated within R.
 
 However, most of the time we want to work with external data.
 
-- Various sources and types of data: text file, images (geotif/raster).
+- Various sources and types of data: text file, images (GeoTIFF/raster).
 - Most of the time either **.csv** or **.xls** formats.
 
 ## Data frames
@@ -666,7 +667,7 @@ ncol(mtcars) # Return the number of columns (variables)
 
 #### First method
 
-The first way to access elements of a data frame consists in using **indexes** as we did for accessing matrix.
+The first way to access elements of a data frame consists in using **indexes**.
 
 For example, to get the value of the 3rd column of the 1st row of the `mtcars` data frame, we can use the following code:
 
@@ -845,8 +846,7 @@ write_delim(df, "/path/to/myfile.tab")
 For example, you could export the `mtcars` data frame in tab-delimited and comma-delimited files on your desktop:
 
 ```r
-write_delim(mtcars, "~/Desktop/mtcars.txt")
-write_delim(mtcars, "~/Desktop/mtcars.txt", delim = "---") # Don't do that!
+write_tsv(mtcars, "~/Desktop/mtcars.tsv")
 write_csv(mtcars, "~/Desktop/mtcars.csv")
 ```
 
@@ -860,7 +860,7 @@ write_csv(mtcars, "~/Desktop/mtcars.csv")
 
 ## The tidyverse
 
-The tidyverse provides a set of packages which provides flexible tools for data manipulation.
+The tidyverse provides a set of packages which provide flexible tools for data manipulation.
 
 ::: {.center-align}
 ![](img/tidyverse_logo.png){width=200}
@@ -878,7 +878,7 @@ The package is not included in the base installation of R.
 # Install the tidyverse packages
 install.packages("tidyverse")
 
-# Load all the packages included in tidyverse
+# Load the core tidyverse packages (dplyr, tidyr, readr, ggplot2, ...)
 library(tidyverse)
 ```
 
@@ -937,7 +937,7 @@ This dataset contains monthly sales data for Sweet Scoops ice cream shops.
 ```{webr}
 #| results: asis
 #| context: output
-#|label: show-sales-beachside
+#| label: show-sales-beachside
 read_csv("sales_beachside.csv") |>
   select(store, manager, address, flavor_size, metric, Jan:Apr) |>
   head(4) |>
@@ -957,7 +957,7 @@ read_csv("sales_beachside.csv") |>
 
 . . .
 
-</br>
+<br>
 
 This dataset hides all [**5 classic tidy data problems**](https://tidyr.tidyverse.org/articles/tidy-data.html).
 
@@ -985,7 +985,7 @@ files <- c(
 ```{webr}
 #| results: asis
 #| context: output
-#|label: show-beachside-sales
+#| label: show-beachside-sales
 
 read_csv(files[1]) |>
   select(store, flavor_size, metric, Jan:Apr) |>
@@ -1003,7 +1003,7 @@ read_csv(files[1]) |>
 ```{webr}
 #| results: asis
 #| context: output
-#|label: show-downtown-sales
+#| label: show-downtown-sales
 
 read_csv(files[2]) |>
   select(store, flavor_size, metric, Jan:Apr) |>
@@ -1024,7 +1024,7 @@ Combine/stack them into a single table before doing anything else.
 
 ```{webr}
 #| results: asis
-#|label: combine-files
+#| label: combine-files
 #| context: output
 
 raw <- read_csv(files)
@@ -1072,7 +1072,7 @@ raw
 
 ```{webr}
 #| results: asis
-#|label: show-raw
+#| label: show-raw
 #| context: output
 raw |>
   head(14) |>
@@ -1091,7 +1091,7 @@ Pivot the table, add two new columns `month` and `value`
 
 ```{webr}
 #| results: asis
-#|label: pivot-longer
+#| label: pivot-longer
 #| context: output
 
 tidy_month <- raw |>
@@ -1142,7 +1142,7 @@ tidy_month
 
 ```{webr}
 #| results: asis
-#|label: distinct-flavor-size
+#| label: distinct-flavor-size
 #| context: output
 tidy_month |>
   distinct(flavor_size) |>
@@ -1158,7 +1158,7 @@ Separate the `flavor_size` column into `flavor` and `size`
 
 ```{webr}
 #| results: asis
-#|label: separate
+#| label: separate
 #| context: output
 
 tidy_flavor <- separate_wider_delim(
@@ -1209,7 +1209,7 @@ tidy_flavor
 
 ```{webr}
 #| results: asis
-#|label: show-tidy-flavor
+#| label: show-tidy-flavor
 #| context: output
 tidy_flavor |>
   head(8) |>
@@ -1274,11 +1274,11 @@ tidy_metric
 
 ## Problem #5: [multiple observational units, one table]{.mistake}
 
-`manager` and `address` describe the _store_, not the _sale_, they are repeated on every single row
+`manager` and `address` describe the _store_, not the _sale_; they are repeated on every single row
 
 ```{webr}
 #| results: asis
-#|label: show-multiple-observational-units
+#| label: show-multiple-observational-units
 #| context: output
 tidy_metric |>
   select(store, manager, address, flavor, size, month) |>
@@ -1309,7 +1309,7 @@ sales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)
 
 ```{webr}
 #| results: asis
-#|label: show-stores-table
+#| label: show-stores-table
 #| context: output
 
 stores |>
@@ -1379,9 +1379,88 @@ sales <- select(tidy_metric, -manager, -address)
 sales
 ```
 
+## The pipe `|>`
+
+The pipe passes the result on its left as the **first argument** of the function on its right.
+
+```r
+f(x, y) # is the same as
+x |> f(y)
+```
+
+It lets us read code from top to bottom, like a recipe: _take this, **then** do that, **then** ..._
+
+```{webr}
+x <- c(1, 4, -1, 10, 5.4)
+
+# Nested: read from the inside out (abs, then sqrt, then round)
+round(sqrt(abs(x)), digits = 1)
+
+# Piped: read from top to bottom
+x |>
+  abs() |> # take the absolute value
+  sqrt() |> # then the square root
+  round(digits = 1) # then round to 1 decimal
+```
+
+::: {.callout-note}
+In RStudio, use **Ctrl + Shift + M** (**Cmd + Shift + M** on macOS) to insert the pipe. Tick _Tools → Global Options → Code → Use native pipe operator_ to get `|>` instead of the older `%>%`.
+:::
+
+## Putting it all together
+
+All the cleaning steps chained with the pipe, from the raw files to a tidy table.
+
+```{.r code-line-numbers="|1|2-6|7-11|12-15|17-18"}
+tidy_sales <- read_csv(files) |>         # Fix #1: stack the files
+  pivot_longer(                          # Fix #2: month headers -> values
+    cols = Jan:Apr,
+    names_to = "month",
+    values_to = "value"
+  ) |>
+  separate_wider_delim(                  # Fix #3: split flavor_size
+    flavor_size,
+    delim = "-",
+    names = c("flavor", "size")
+  ) |>
+  pivot_wider(                           # Fix #4: metric values -> columns
+    names_from = metric,
+    values_from = value
+  )
+
+stores <- distinct(tidy_sales, store, manager, address) # Fix #5
+sales <- select(tidy_sales, -manager, -address)         # Fix #5
+```
+
+## Putting it all together: run it
+
+```{webr}
+tidy_sales <- read_csv(files) |> # Fix #1: stack the files
+  pivot_longer(                  # Fix #2: month headers -> values
+    cols = Jan:Apr,
+    names_to = "month",
+    values_to = "value"
+  ) |>
+  separate_wider_delim(          # Fix #3: split flavor_size
+    flavor_size,
+    delim = "-",
+    names = c("flavor", "size")
+  ) |>
+  pivot_wider(                   # Fix #4: metric values -> columns
+    names_from = metric,
+    values_from = value
+  )
+
+# Fix #5: one table per observational unit
+stores <- distinct(tidy_sales, store, manager, address)
+sales <- select(tidy_sales, -manager, -address)
+
+sales
+```
+
 ## Outliers
 
-Now that we have tidy data, it becomes easier to explore the data. For example, lets make an histogram using the `revenue` column.
+Now that we have tidy data, it becomes easier to explore the data. For example, let's make a histogram using the `revenue` column.
 
 ```{webr}
 str(sales)
