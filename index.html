@@ -6,7 +6,9 @@
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Philippe Massicotte">
@@ -496,7 +498,7 @@
   };
 
   // Store cell data
-  globalThis.qwebrCellDetails = [{"code":"library(tidyverse)\nlibrary(gt)\noptions(readr.show_col_types = FALSE)\n\ndata_url <- \"https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data\"\n\nfor (f in c(\"sales_beachside.csv\", \"sales_downtown.csv\")) {\n  download.file(file.path(data_url, f), f)\n}\n\ntheme_update(\n  strip.background = element_blank(),\n  panel.border = element_blank(),\n  axis.ticks = element_blank(),\n  strip.text = element_text(face = \"bold\", size = 14L),\n  plot.title = element_text(size = 24L, hjust = 0.5, color = \"#474448\")\n)\n\nshow_table <- function(df, font_size = 28) {\n  df |>\n    gt() |>\n    opt_table_font(font = \"Montserrat\") |>\n    tab_options(\n      table.width = pct(100),\n      table.font.size = px(font_size),\n      column_labels.font.size = px(font_size),\n      column_labels.font.weight = \"bold\",\n      column_labels.background.color = \"#dbbc7f\",\n      data_row.padding = px(8),\n      table.border.top.style = \"hidden\",\n      table.border.bottom.style = \"hidden\",\n      table_body.border.bottom.color = \"#dbbc7f\",\n      row.striping.include_table_body = TRUE,\n      row.striping.background_color = \"#f4f6f5\"\n    ) |>\n    opt_row_striping() |>\n    tab_style(\n      style = cell_text(color = \"#475258\", size = px(32)),\n      locations = cells_column_labels()\n    ) |>\n    cols_align(align = \"center\")\n}\n\n# webR wraps every stdout line in its own <code> element, which breaks gt's\n# multi-line HTML (and its scoped <style> block). Print gt tables as a single\n# line of raw HTML so they render exactly like the knitr version.\nregisterS3method(\n  \"print\",\n  \"gt_tbl\",\n  function(x, ...) {\n    html <- as.character(gt::as_raw_html(x, inline_css = FALSE))\n    cat(gsub(\"[\\r\\n]+\", \" \", html))\n    invisible(x)\n  },\n  envir = asNamespace(\"gt\")\n)","id":1,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"1 + 1","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"2 + log(2)\nsin(pi / 2) # pi is a predefined constant in R","id":3,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-3","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Assign the value 120 to a new variable name `x`\nx <- 120\n\n# Typing the name of the variable will print its value\nx\n\n# A character variable\nmy_variable <- \"hi\"\nmy_variable","id":4,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-4","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- -32.234 # Create variable x and assign the value -32.234\nclass(x) # What is the class of x?","id":5,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-5","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- \"2015-05-24\"\nclass(x)","id":6,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-6","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- as.Date(\"2015-05-24\")\nx\n\nclass(x)","id":7,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-7","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values\ny <- c(\"This\", \"is\", \"a\", \"vector\") # Vector of character values\nz <- c(FALSE, TRUE, FALSE, FALSE, TRUE) # Vector of logical values\n\nclass(z)","id":8,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-8","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, \"2\", -3, \"pi\")","id":9,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-9","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values\nx[1] # Value at the first position\nx[1] + x[4] # 1 + 10","id":10,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-10","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4)","id":11,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-11","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x[6]","id":12,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-12","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4)","id":13,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-13","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x[-1]","id":14,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-14","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4)\n\nx / 2 # Divide all elements of x by 2\nsin(x) # sin value of all elements of x","id":15,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-15","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 3, 5, 1) # vector 1\ny <- c(3, 1, 4, 1) # vector 2\n\nx + y","id":16,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-16","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 3, 5, 1) # vector 1\ny <- c(3, 1) # vector 2\n\nx + y","id":17,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-17","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 3, 5, 1) # vector 1\ny <- c(3, 1, 4) # vector 2\n\nx + y","id":18,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-18","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Create a vector with one NA at the 4th position\nx <- c(1, 2, 3, NA, 5)\n\nx + 1","id":19,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-19","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"is.na(x)","id":20,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-20","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 2, 3, NA, 5)\nmean(x) # Will returns NA","id":21,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-21","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mean(x, na.rm = TRUE) # Remove NA values before calculating the mean","id":22,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-22","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"numbers <- rnorm(10) # Generate 10 random numbers\nnumbers\n\nmean(numbers)","id":23,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-23","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add(1, 2, 3) # R will automatically set x = 1, y = 2, z = 3","id":24,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-24","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add(x = 1, y = 2, z = 3) # The named approach is usually a better way","id":25,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-25","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_function <- function(param1, param2, ...) {\n  # Do something super cool with param1 and param2\n\n  # Return the result(s) of what you did in the function\n  return(...)\n}","id":26,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-26","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_first_r_function <- function(x, y, z) {\n  # Do something here with arguments x, y, z\n  result <- x + y + z\n\n  # Return the value of result\n  return(result)\n}\n\n# x = 1, y = 2, z = 3\nmy_first_r_function(1, 2, 3)","id":27,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-27","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_first_r_function <- function(x, y, z) {\n  # Do something here with arguments x, y, z\n  result <- x + y + z\n\n  # Return the value of result\n  return(result)\n}\n\n# x = -3.141593, y = 0.9092974, z = 32\nmy_first_r_function(-pi, sin(2), 32)","id":28,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-28","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_first_r_function <- function(x, y, z) {\n  result <- x + y + z\n  return(result)\n}\n\n# x = 1, y = 2, z = 3\nmy_first_r_function(1, 2, 3) # Call the function with 3 parameters.\n\n# x = 1, y = 2, z = ???\nmy_first_r_function(1, 2) # Call the function with only 2 parameters.","id":29,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-29","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_first_r_function <- function(x, y, z = 2) {\n  result <- x + y + z\n  return(result)\n}\n\nmy_first_r_function(1, 2) # Same as x = 1, y = 2, z = 2","id":30,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-30","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_first_r_function <- function(x, y, z = 2) {\n  result <- x + y + z\n  return(result)\n}\n\nmy_first_r_function(1, 2, 1) # Same as x = 1, y = 2, z = 1","id":31,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-31","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# See the first 6 rows of the mtcars data frame\nhead(mtcars)","id":32,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-32","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"str(mtcars) # str stands for structure","id":33,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-33","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"names(mtcars) # List column names\nnrow(mtcars) # Return the number of rows (observations)\nncol(mtcars) # Return the number of columns (variables)","id":34,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-34","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars[1, 3]","id":35,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-35","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars[, 4] # Column 4 (i.e \"hp\")","id":36,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-36","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars[1, ] # First row","id":37,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-37","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars$cyl # Return the values of the vector named \"cyl\"","id":38,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-38","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars$cyl[1:10] # first 10 values of the vector named \"cyl\"","id":39,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-39","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"read_csv(\"sales_beachside.csv\") |>\n  select(store, manager, address, flavor_size, metric, Jan:Apr) |>\n  head(4) |>\n  show_table(font_size = 24)","id":40,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-sales-beachside","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"files <- c(\n  \"sales_beachside.csv\",\n  \"sales_downtown.csv\"\n)","id":41,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"raw-files","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"read_csv(files[1]) |>\n  select(store, flavor_size, metric, Jan:Apr) |>\n  head(8) |>\n  show_table(font_size = 22) |>\n  tab_options(table.layout = \"fixed\")","id":42,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-beachside-sales","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"read_csv(files[2]) |>\n  select(store, flavor_size, metric, Jan:Apr) |>\n  head(8) |>\n  show_table(font_size = 22) |>\n  tab_options(table.layout = \"fixed\")","id":43,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-downtown-sales","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"raw <- read_csv(files)\n\nraw |>\n  slice_head(n = 5, by = store) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#d5518133\"),\n    locations = cells_body(rows = store == \"Sweet Scoops - Beachside\")\n  ) |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(rows = store == \"Sweet Scoops - Downtown\")\n  )","id":44,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"combine-files","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"# Create a vector of file names to read\nfiles <- c(\"sales_beachside.csv\", \"sales_downtown.csv\")\n\n# Read the files and stack them into a single data frame\nraw <- read_csv(files)\n\nraw","id":45,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-45","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"raw |>\n  head(14) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(columns = c(\"Jan\", \"Feb\", \"Mar\", \"Apr\"))\n  )","id":46,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-raw","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_month <- raw |>\n  pivot_longer(\n    cols = Jan:Apr,\n    names_to = \"month\",\n    values_to = \"value\"\n  )\n\ntidy_month |>\n  head(10) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(columns = c(\"month\", \"value\"))\n  )","id":47,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"pivot-longer","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_month <- pivot_longer(\n  raw,\n  cols = Jan:Apr,\n  names_to = \"month\",\n  values_to = \"value\"\n)\n\ntidy_month","id":48,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-48","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"tidy_month |>\n  distinct(flavor_size) |>\n  head(6) |>\n  show_table()","id":49,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"distinct-flavor-size","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_flavor <- separate_wider_delim(\n  tidy_month,\n  flavor_size,\n  delim = \"-\",\n  names = c(\"flavor\", \"size\")\n)\n\ntidy_flavor |>\n  head(10) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(columns = c(\"flavor\", \"size\"))\n  )","id":50,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"separate","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_flavor <- separate_wider_delim(\n  tidy_month,\n  flavor_size,\n  delim = \"-\",\n  names = c(\"flavor\", \"size\")\n)\n\ntidy_flavor","id":51,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-51","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"tidy_flavor |>\n  head(8) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(rows = month == \"Jan\")\n  )","id":52,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-tidy-flavor","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_metric <- tidy_flavor |>\n  pivot_wider(\n    names_from = metric,\n    values_from = value\n  )\n\ntidy_metric |>\n  head(10) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(\n      rows = month == \"Jan\" & flavor == \"vanilla\" & size == \"small\"\n    )\n  )","id":53,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"pivot-wider","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_metric <- pivot_wider(\n  tidy_flavor,\n  names_from = metric,\n  values_from = value\n)\n\ntidy_metric","id":54,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-54","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"tidy_metric |>\n  select(store, manager, address, flavor, size, month) |>\n  head(12) |>\n  show_table()","id":55,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-multiple-observational-units","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"stores <- distinct(tidy_metric, store, manager, address)\n\nsales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)","id":56,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"split-tables","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"stores |>\n  show_table(font_size = 20) |>\n  tab_options(table.layout = \"fixed\") |>\n  tab_style(\n    style = cell_text(weight = \"bold\"),\n    locations = cells_body(columns = store)\n  )","id":57,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-stores-table","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"sales |>\n  head(8) |>\n  show_table(font_size = 20) |>\n  tab_options(table.layout = \"fixed\") |>\n  tab_style(\n    style = cell_text(weight = \"bold\"),\n    locations = cells_body(columns = store)\n  )","id":58,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-sales-table","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"stores <- distinct(tidy_metric, store, manager, address)\n\nstores","id":59,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-59","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)\n\nsales","id":60,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-60","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sales <- select(tidy_metric, -manager, -address)\n\nsales","id":61,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-61","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sales |>\n  ggplot(aes(x = revenue)) +\n  geom_histogram()","id":62,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-62","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+  globalThis.qwebrCellDetails = [{"code":"library(tidyverse)\nlibrary(gt)\noptions(readr.show_col_types = FALSE)\n\ndata_url <- \"https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data\"\n\nfor (f in c(\"sales_beachside.csv\", \"sales_downtown.csv\")) {\n  download.file(file.path(data_url, f), f)\n}\n\ntheme_update(\n  strip.background = element_blank(),\n  panel.border = element_blank(),\n  axis.ticks = element_blank(),\n  strip.text = element_text(face = \"bold\", size = 14L),\n  plot.title = element_text(size = 24L, hjust = 0.5, color = \"#474448\")\n)\n\nshow_table <- function(df, font_size = 28) {\n  df |>\n    gt() |>\n    opt_table_font(font = \"Montserrat\") |>\n    tab_options(\n      table.width = pct(100),\n      table.font.size = px(font_size),\n      column_labels.font.size = px(font_size),\n      column_labels.font.weight = \"bold\",\n      column_labels.background.color = \"#dbbc7f\",\n      data_row.padding = px(8),\n      table.border.top.style = \"hidden\",\n      table.border.bottom.style = \"hidden\",\n      table_body.border.bottom.color = \"#dbbc7f\",\n      row.striping.include_table_body = TRUE,\n      row.striping.background_color = \"#f4f6f5\"\n    ) |>\n    opt_row_striping() |>\n    tab_style(\n      style = cell_text(color = \"#475258\", size = px(32)),\n      locations = cells_column_labels()\n    ) |>\n    cols_align(align = \"center\")\n}\n\n# webR wraps every stdout line in its own <code> element, which breaks gt's\n# multi-line HTML (and its scoped <style> block). Print gt tables as a single\n# line of raw HTML so they render exactly like the knitr version.\nregisterS3method(\n  \"print\",\n  \"gt_tbl\",\n  function(x, ...) {\n    html <- as.character(gt::as_raw_html(x, inline_css = FALSE))\n    cat(gsub(\"[\\r\\n]+\", \" \", html))\n    invisible(x)\n  },\n  envir = asNamespace(\"gt\")\n)","id":1,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"1 + 1","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"2 + log(2)\nsin(pi / 2) # pi is a predefined constant in R","id":3,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-3","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Assign the value 120 to a new variable name `x`\nx <- 120\n\n# Typing the name of the variable will print its value\nx\n\n# Now we can reuse `x` to perform more calculation\ny <- x + 10 # Create a new variable `y` and assign the value of `x + 10` to it\ny","id":4,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-4","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"1x12 <- 10","id":5,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-5","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- -32.234 # Create variable x and assign the value -32.234\nclass(x) # What is the class of x?","id":6,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-6","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- \"2015-05-24\"\nclass(x)","id":7,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-7","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- as.Date(\"2015-05-24\")\nx\n\nclass(x)","id":8,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-8","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values\ny <- c(\"This\", \"is\", \"a\", \"vector\") # Vector of character values\nz <- c(FALSE, TRUE, FALSE, FALSE, TRUE) # Vector of logical values\n\nclass(z)","id":9,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-9","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, \"2\", -3, \"pi\")","id":10,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-10","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4) # Vector of numeric values\nx[1] # Value at the first position\nx[1] + x[4] # 1 + 10","id":11,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-11","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4)","id":12,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-12","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x[6]","id":13,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-13","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4)","id":14,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-14","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x[-1]","id":15,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-15","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 4, -1, 10, 5.4)\n\nx / 2 # Divide all elements of x by 2\nsin(x) # sin value of all elements of x","id":16,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-16","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 3, 5, 1) # vector 1\ny <- c(3, 1, 4, 1) # vector 2\n\nx + y","id":17,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-17","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 3, 5, 1) # vector 1\ny <- c(3, 1) # vector 2\n\nx + y","id":18,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-18","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 3, 5, 1) # vector 1\ny <- c(3, 1, 4) # vector 2\n\nx + y","id":19,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-19","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Create a vector with one NA at the 4th position\nx <- c(1, 2, 3, NA, 5)\n\nx + 1","id":20,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-20","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"is.na(x)","id":21,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-21","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x <- c(1, 2, 3, NA, 5)\nmean(x) # Will returns NA","id":22,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-22","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mean(x, na.rm = TRUE) # Remove NA values before calculating the mean","id":23,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-23","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"numbers <- rnorm(10) # Generate 10 random numbers\nnumbers\n\nmean(numbers)","id":24,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-24","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add(1, 2, 3) # R will automatically set x = 1, y = 2, z = 3","id":25,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-25","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add(x = 1, y = 2, z = 3) # The named approach is usually a better way","id":26,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-26","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add <- function(x, y, z) {\n  # Do something here with arguments x, y, z\n  result <- x + y + z\n\n  # Return the value of result\n  return(result)\n}\n\n# x = 1, y = 2, z = 3\nadd(1, 2, 3)","id":27,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-27","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add <- function(x, y, z) {\n  # Do something here with arguments x, y, z\n  result <- x + y + z\n\n  # Return the value of result\n  return(result)\n}\n\n# x = -3.141593, y = 0.9092974, z = 32\nadd(-pi, sin(2), 32)","id":28,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-28","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add <- function(x, y, z) {\n  result <- x + y + z\n  return(result)\n}\n\n# x = 1, y = 2, z = 3\nadd(1, 2, 3) # Call the function with 3 parameters.\n\n# x = 1, y = 2, z = ???\nadd(1, 2) # Call the function with only 2 parameters.","id":29,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-29","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add <- function(x, y, z = 2) {\n  result <- x + y + z\n  return(result)\n}\n\nadd(1, 2) # Same as x = 1, y = 2, z = 2","id":30,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-30","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"add <- function(x, y, z = 2) {\n  result <- x + y + z\n  return(result)\n}\n\nadd(1, 2, 1) # Same as x = 1, y = 2, z = 1","id":31,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-31","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# See the first 6 rows of the mtcars data frame.\n# We use the head() function to see the first 6 rows of a data frame.\nhead(mtcars)","id":32,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-32","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"str(mtcars) # str stands for structure","id":33,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-33","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"names(mtcars) # List column names\nnrow(mtcars) # Return the number of rows (observations)\nncol(mtcars) # Return the number of columns (variables)","id":34,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-34","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars[1, 3]","id":35,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-35","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars[, 4] # Column 4 (i.e \"hp\")","id":36,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-36","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars[1, ] # First row","id":37,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-37","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars$cyl # Return the values of the vector named \"cyl\"","id":38,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-38","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"mtcars$cyl[1:10] # first 10 values of the vector named \"cyl\"","id":39,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-39","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"read_csv(\"sales_beachside.csv\") |>\n  select(store, manager, address, flavor_size, metric, Jan:Apr) |>\n  head(4) |>\n  show_table(font_size = 24)","id":40,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-sales-beachside","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"files <- c(\n  \"sales_beachside.csv\",\n  \"sales_downtown.csv\"\n)","id":41,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"raw-files","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"read_csv(files[1]) |>\n  select(store, flavor_size, metric, Jan:Apr) |>\n  head(8) |>\n  show_table(font_size = 22) |>\n  tab_options(table.layout = \"fixed\")","id":42,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-beachside-sales","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"read_csv(files[2]) |>\n  select(store, flavor_size, metric, Jan:Apr) |>\n  head(8) |>\n  show_table(font_size = 22) |>\n  tab_options(table.layout = \"fixed\")","id":43,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-downtown-sales","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"raw <- read_csv(files)\n\nraw |>\n  slice_head(n = 5, by = store) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#d5518133\"),\n    locations = cells_body(rows = store == \"Sweet Scoops - Beachside\")\n  ) |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(rows = store == \"Sweet Scoops - Downtown\")\n  )","id":44,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"combine-files","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"# Create a vector of file names to read\nfiles <- c(\"sales_beachside.csv\", \"sales_downtown.csv\")\n\n# Read the files and stack them into a single data frame\nraw <- read_csv(files)\n\nraw","id":45,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-45","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"raw |>\n  head(14) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(columns = c(\"Jan\", \"Feb\", \"Mar\", \"Apr\"))\n  )","id":46,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-raw","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_month <- raw |>\n  pivot_longer(\n    cols = Jan:Apr,\n    names_to = \"month\",\n    values_to = \"value\"\n  )\n\ntidy_month |>\n  head(10) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(columns = c(\"month\", \"value\"))\n  )","id":47,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"pivot-longer","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_month <- pivot_longer(\n  raw,\n  cols = Jan:Apr,\n  names_to = \"month\",\n  values_to = \"value\"\n)\n\ntidy_month","id":48,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-48","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"tidy_month |>\n  distinct(flavor_size) |>\n  head(6) |>\n  show_table()","id":49,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"distinct-flavor-size","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_flavor <- separate_wider_delim(\n  tidy_month,\n  flavor_size,\n  delim = \"-\",\n  names = c(\"flavor\", \"size\")\n)\n\ntidy_flavor |>\n  head(10) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(columns = c(\"flavor\", \"size\"))\n  )","id":50,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"separate","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_flavor <- separate_wider_delim(\n  tidy_month,\n  flavor_size,\n  delim = \"-\",\n  names = c(\"flavor\", \"size\")\n)\n\ntidy_flavor","id":51,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-51","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"tidy_flavor |>\n  head(8) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(rows = month == \"Jan\")\n  )","id":52,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-tidy-flavor","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_metric <- tidy_flavor |>\n  pivot_wider(\n    names_from = metric,\n    values_from = value\n  )\n\ntidy_metric |>\n  head(10) |>\n  show_table() |>\n  tab_style(\n    style = cell_fill(color = \"#3987e533\"),\n    locations = cells_body(\n      rows = month == \"Jan\" & flavor == \"vanilla\" & size == \"small\"\n    )\n  )","id":53,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"pivot-wider","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"tidy_metric <- pivot_wider(\n  tidy_flavor,\n  names_from = metric,\n  values_from = value\n)\n\ntidy_metric","id":54,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-54","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"tidy_metric |>\n  select(store, manager, address, flavor, size, month) |>\n  head(12) |>\n  show_table()","id":55,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-multiple-observational-units","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"stores <- distinct(tidy_metric, store, manager, address)\n\nsales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)","id":56,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"split-tables","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"stores |>\n  show_table(font_size = 20) |>\n  tab_options(table.layout = \"fixed\") |>\n  tab_style(\n    style = cell_text(weight = \"bold\"),\n    locations = cells_body(columns = store)\n  )","id":57,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-stores-table","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"sales |>\n  head(8) |>\n  show_table(font_size = 20) |>\n  tab_options(table.layout = \"fixed\") |>\n  tab_style(\n    style = cell_text(weight = \"bold\"),\n    locations = cells_body(columns = store)\n  )","id":58,"options":{"autorun":"true","classes":"","comment":"","context":"output","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"show-sales-table","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"asis","warning":"true"}},{"code":"stores <- distinct(tidy_metric, store, manager, address)\n\nstores","id":59,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-59","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)\n\nsales","id":60,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-60","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sales <- select(tidy_metric, -manager, -address)\n\nsales","id":61,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-61","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sales |>\n  ggplot(aes(x = revenue)) +\n  geom_histogram()","id":62,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"0.5","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-62","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
   </script>
   <script type="module">
@@ -2052,22 +2054,36 @@ Philippe Massicotte
 
   <p class="date">2026-12-02</p>
 </section>
+<section class="slide level2">
+
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="./img/terminal_phil.png" alt="Badge showing the name of the presenter (Philippe Massicotte)."></p>
+</div><div class="column spaced medium" style="width:50%;">
+<p><br></p>
+<p><i class="fa-brands fa-github" aria-label="github"></i> https://github.com/PMassicotte</p>
+<p><i class="fa-solid fa-envelope" aria-label="envelope"></i> philippe.massicotte@takuvik.ulaval.ca</p>
+<p><i class="fa-brands fa-x-twitter" aria-label="x-twitter"></i> <span class="citation" data-cites="philmassicotte">@philmassicotte</span></p>
+<p><i class="fa-brands fa-mastodon" aria-label="mastodon"></i> https://fosstodon.org/<span class="citation" data-cites="philmassicotte">@philmassicotte</span></p>
+<p><i class="fa-solid fa-blog" aria-label="blog"></i> www.pmassicotte.com</p>
+</div></div>
+</section>
 <section id="outlines" class="title-slide slide level1 center">
 <h1>Outlines</h1>
 <ul>
-<li>Rapid introduction to R</li>
+<li>Introduction to R</li>
 <li>How to clean data with R</li>
 </ul>
 </section>
 
 <section>
 <section id="quick-introduction-to-r" class="title-slide slide level1 center">
-<h1>Quick Introduction to R</h1>
+<h1>Quick introduction to R</h1>
 <div id="qwebr-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="why-using-r" class="slide level2">
-<h2>Why using R</h2>
+<h2>Why using R?</h2>
 <ul>
 <li><p>It is a free software!</p></li>
 <li><p>It is cross-platforms (Windows, Mac and Linux).</p></li>
@@ -2089,9 +2105,23 @@ Philippe Massicotte
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><br> <br> <br></p>
 <div class="fragment">
-<p>We can also use R built-in functions like <code>log()</code> and <code>sin()</code>.</p>
+<p>We can also use R built-in <strong>functions</strong> like <code>log()</code> and <code>sin()</code>.</p>
 <div id="qwebr-insertion-location-3"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p><br></p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>We will see what are functions later, but for now, just know that they are a way to perform a specific task in R.</p>
+</div>
+</div>
+</div>
 </div>
 </section>
 <section id="variables" class="slide level2">
@@ -2102,6 +2132,20 @@ Philippe Massicotte
 </blockquote>
 <div id="qwebr-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p><br></p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>In R the <code>#</code> symbol is used to add comments in the code. Everything after the <code>#</code> symbol is ignored by R.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="variable-names" class="slide level2">
 <h2>Variable names</h2>
@@ -2109,54 +2153,61 @@ Philippe Massicotte
 <p>You have to be careful when choosing a variable name. There are few rules to respect.</p>
 </blockquote>
 <ol type="1">
-<li><p>Can contain both letters and numbers, but must start with a letter (good: x123, bad: 1x23)</p></li>
+<li>Can contain both letters and numbers, but must start with a letter:</li>
+</ol>
+<ul>
+<li>Good: <code>x123</code></li>
+<li>Bad: <code>1x23</code> (can not start with a number)</li>
+</ul>
+<div id="qwebr-insertion-location-5"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<ol start="2" type="1">
 <li><p>Should not contain special characters (à, è, æ, ø, å, ?, %, ’, $, etc.)</p></li>
 <li><p>Should not be the same as a R function or predefined variable name (<code>cos</code>, <code>sin</code>, <code>pi</code>, <code>min</code>, etc.)</p></li>
 </ol>
 </section>
 <section id="basic-data-types" class="slide level2">
 <h2>Basic data types</h2>
-<blockquote>
-
 <ul>
 <li>numeric: <code>12.3</code>, <code>pi</code>, <code>1</code>, etc.</li>
 <li>character: <code>"a"</code>, <code>"text"</code>, <code>"long text with space"</code></li>
 <li>boolean/logical: <code>TRUE/1</code>, <code>FALSE/0</code></li>
 <li>date: <code>2016-01-31</code> (use ISO format, large -&gt; small)</li>
 </ul>
-
-</blockquote>
 <p>We can use the <code>class()</code> function to get the type of a variable.</p>
-<div id="qwebr-insertion-location-5"></div>
+<div id="qwebr-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="basic-data-types-1" class="slide level2">
 <h2>Basic data types</h2>
 <h4 id="exercise-1">Exercise #1</h4>
 <p>What is the class of <code>x</code>?</p>
-<div id="qwebr-insertion-location-6"></div>
+<div id="qwebr-insertion-location-7"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><br></p>
 <div class="fragment">
 <p>R will not automatically recognize this as a date. It will be considered as a character string. To convert it to a date, we can use the <code>as.Date()</code> function.</p>
-<div id="qwebr-insertion-location-7"></div>
+<div id="qwebr-insertion-location-8"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </div>
 </section>
 <section id="vectors" class="slide level2">
 <h2>Vectors</h2>
 <ul>
-<li><p>Vectors are arrays of successive elements. Elements of a vector can be, for example: <strong>numeric</strong>, <strong>character</strong>, <strong>logical</strong>, <strong>date</strong>.</p></li>
-<li><p>Vectors are created using the <code>c()</code> function with <code>,</code> used to separate elements.</p></li>
+<li>Vectors are arrays of successive elements.
+<ul>
+<li>Elements of a vector can be, for example: <strong>numeric</strong>, <strong>character</strong>, <strong>logical</strong>, <strong>date</strong>.</li>
+</ul></li>
+<li>Vectors are created using the <code>c()</code> function with <code>,</code> used to separate elements.</li>
 </ul>
-<div id="qwebr-insertion-location-8"></div>
+<div id="qwebr-insertion-location-9"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="exercise" class="slide level2 exercises">
 <h2>Exercise</h2>
 <h4 id="question-1">Question #1</h4>
 <p>What is the class of this vector?</p>
-<div id="qwebr-insertion-location-9"></div>
+<div id="qwebr-insertion-location-10"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="elements-of-vector" class="slide level2">
@@ -2165,53 +2216,55 @@ Philippe Massicotte
 <li><p>Particular elements of a vector can be accessed using the <strong>[]</strong> operator.</p></li>
 <li><p>The first element of a vector is located at position 1.</p></li>
 </ul>
-<div id="qwebr-insertion-location-10"></div>
+<div id="qwebr-insertion-location-11"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="exercise-2" class="slide level2 exercises">
 <h2>Exercise</h2>
 <p>Given the vector <code>x</code>:</p>
-<div id="qwebr-insertion-location-11"></div>
+<div id="qwebr-insertion-location-12"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p><br></p>
 <h4 id="question-1-1">Question #1</h4>
 <p>What is the value of:</p>
-<div id="qwebr-insertion-location-12"></div>
+<div id="qwebr-insertion-location-13"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="exercise-3" class="slide level2 exercises">
 <h2>Exercise</h2>
 <p>Given the vector <code>x</code>:</p>
-<div id="qwebr-insertion-location-13"></div>
+<div id="qwebr-insertion-location-14"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p><br></p>
 <h4 id="question-2">Question #2</h4>
 <p>What is the value of:</p>
-<div id="qwebr-insertion-location-14"></div>
+<div id="qwebr-insertion-location-15"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="elements-of-vector-1" class="slide level2">
 <h2>Elements of vector</h2>
 <p>We can also apply a function to all elements of a vector.</p>
-<div id="qwebr-insertion-location-15"></div>
+<div id="qwebr-insertion-location-16"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="elements-of-vector-2" class="slide level2">
 <h2>Elements of vector</h2>
 <p>Vectors and matrices of the same size can be operated on arithmetically, with the operations acting element-wise.</p>
-<div id="qwebr-insertion-location-16"></div>
+<div id="qwebr-insertion-location-17"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="exercise-4" class="slide level2 exercises">
 <h2>Exercise</h2>
 <h4 id="question-1-2">Question #1</h4>
 <p>What will happen when executing the following code:</p>
-<div id="qwebr-insertion-location-17"></div>
+<div id="qwebr-insertion-location-18"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="exercise-5" class="slide level2 exercises">
 <h2>Exercise</h2>
 <h4 id="question-2-1">Question #2</h4>
 <p>What will happen when executing the following code:</p>
-<div id="qwebr-insertion-location-18"></div>
+<div id="qwebr-insertion-location-19"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="missing-values" class="slide level2">
@@ -2220,28 +2273,30 @@ Philippe Massicotte
 <li><p>Missing values in R are represented by <code>NA</code> (not available).</p></li>
 <li><p>All operations performed on NA values will return the value <code>NA</code>.</p></li>
 </ul>
-<div id="qwebr-insertion-location-19"></div>
+<div id="qwebr-insertion-location-20"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>NA can be identified with the <code>is.na()</code> function.</p>
-<div id="qwebr-insertion-location-20"></div>
+<div id="qwebr-insertion-location-21"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="operations-on-na" class="slide level2">
 <h2>Operations on NA</h2>
 <p>Most R functions will return <code>NA</code> if such values are present in the data.</p>
-<div id="qwebr-insertion-location-21"></div>
+<div id="qwebr-insertion-location-22"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><br></p>
 <div class="fragment">
 <p>You have to <strong>explicitly</strong> tell R what to do with <code>NA</code>. This is often done using the <code>na.rm</code> argument.</p>
-<div id="qwebr-insertion-location-22"></div>
+<div id="qwebr-insertion-location-23"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </div>
 </section>
 <section id="functions" class="slide level2">
 <h2>Functions</h2>
-<p>A function is a procedure that performs different commands and returns only the computed result.</p>
-<p>The user does not see the source code of the function since they are (usually) only interested in the result.</p>
+<ul>
+<li><p>A function is a procedure that performs different commands and returns only the computed result.</p></li>
+<li><p>The user does not see the source code of the function since they are (usually) only interested in the result.</p></li>
+</ul>
 </section>
 <section id="schema-of-a-function" class="slide level2">
 <h2>Schema of a function</h2>
@@ -2250,7 +2305,7 @@ Philippe Massicotte
 <section id="schema-of-a-function-1" class="slide level2">
 <h2>Schema of a function</h2>
 <p>For example, within the following code, the <code>mean()</code> and <code>rnorm()</code> functions are used to calculate the average of 10 numbers generated randomly.</p>
-<div id="qwebr-insertion-location-23"></div>
+<div id="qwebr-insertion-location-24"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>We know what it does, but we do not know how it has been programmed internally.</p>
 </section>
@@ -2263,17 +2318,21 @@ Philippe Massicotte
 <p>The order of the parameters passed to a function is <strong>important</strong>. There are two ways for passing parameters to a function.</p>
 <p><br></p>
 <h3 id="unnamed-approach">Unnamed approach</h3>
-<div id="qwebr-insertion-location-24"></div>
+<div id="qwebr-insertion-location-25"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><br></p>
 <h3 id="named-approach">Named approach</h3>
-<div id="qwebr-insertion-location-25"></div>
+<div id="qwebr-insertion-location-26"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="structure-of-a-function" class="slide level2">
 <h2>Structure of a function</h2>
-<div id="qwebr-insertion-location-26"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>my_function <span class="ot">&lt;-</span> <span class="cf">function</span>(param1, param2, ...) {</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>  <span class="co"># Do something super cool with param1 and param2</span></span>
+<span id="cb1-3"><a href="" aria-label="3"></a></span>
+<span id="cb1-4"><a href="" aria-label="4"></a>  <span class="co"># Return the result(s) of what you did in the function</span></span>
+<span id="cb1-5"><a href="" aria-label="5"></a>  <span class="fu">return</span>(...)</span>
+<span id="cb1-6"><a href="" aria-label="6"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The function <code>return()</code> is used to return the final result(s) of a function.</p>
 </section>
 <section id="your-first-r-function" class="slide level2">
@@ -2284,6 +2343,7 @@ Philippe Massicotte
 </section>
 <section id="your-first-r-function-1" class="slide level2">
 <h2>Your first R function</h2>
+<p>We can also use functions withing function calls.</p>
 <div id="qwebr-insertion-location-28"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
@@ -2310,32 +2370,53 @@ Philippe Massicotte
 <h2>Optional parameters</h2>
 <div id="qwebr-insertion-location-31"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>One can see which parameters are required and which are optional by looking at the function definition. Optional parameters have default values.</p>
+<p>For example lets look at the documentation for the <code>rnorm()</code> <a href="https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Normal">function</a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="packages" class="slide level2">
 <h2>Packages</h2>
-<p>There are already many functions defined in R.</p>
-<p>R has a rapidly growing community → users develop external functions which are grouped into <strong>packages</strong> or <strong>libraries</strong>.</p>
+<ul>
+<li><p>There are already many functions defined in R.</p></li>
+<li><p>The R ecosystem is very rich and allows to perform a lot of tasks.</p>
+<ul>
+<li>Users develop external functions which are grouped into <strong>packages</strong> or <strong>libraries</strong>.</li>
+</ul></li>
+</ul>
 </section>
 <section id="r-packages" class="slide level2">
 <h2>R packages</h2>
 <p>We first need to <strong>install</strong> and <strong>load</strong> libraries before we can use them.</p>
+<p><br></p>
 <h4 id="installation">Installation</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a><span class="co"># Install the package named "vegan". Only need to do it once.</span></span>
-<span id="cb1-2"><a href="" aria-label="2"></a><span class="fu">install.packages</span>(<span class="st">"vegan"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="co"># Install the package named "vegan". Only need to do it once.</span></span>
+<span id="cb2-2"><a href="" aria-label="2"></a><span class="fu">install.packages</span>(<span class="st">"vegan"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
 <h4 id="loading">Loading</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="co"># Load the library into memory. Has to be done every time you open R.</span></span>
-<span id="cb2-2"><a href="" aria-label="2"></a><span class="fu">library</span>(<span class="st">"vegan"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="r-packages-1" class="slide level2">
-<h2>R packages</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a><span class="co"># Load the library into memory. Has to be done every time you open R.</span></span>
+<span id="cb3-2"><a href="" aria-label="2"></a><span class="fu">library</span>(<span class="st">"vegan"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
 <h4 id="updating">Updating</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a><span class="co"># Update all installed packages. Should do it on a regular basis.</span></span>
-<span id="cb3-2"><a href="" aria-label="2"></a><span class="fu">update.packages</span>(<span class="at">ask =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="co"># Update all installed packages. Should do it on a regular basis.</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a><span class="fu">update.packages</span>(<span class="at">ask =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="packages-1" class="slide level2">
 <h2>Packages</h2>
-<p>There are a ton of packages on CRAN (20 000+) and not all of them are good.</p>
-<p>The frequency at which a package is updated is a good first sign of quality. The date at which a package has been updated can be found in the <strong>DESCRIPTION</strong> file.</p>
+<ul>
+<li><p>There are a ton of packages on CRAN (20 000+) and not all of them are good.</p></li>
+<li><p>The frequency at which a package is updated is a good first sign of quality. The date at which a package has been updated can be found in the <strong>DESCRIPTION</strong> file.</p></li>
+</ul>
 <p><strong>vegan package</strong></p>
 <p><small><a href="https://cran.r-project.org/web/packages/available_packages_by_name.html" class="uri">https://cran.r-project.org/web/packages/available_packages_by_name.html</a></small></p>
 <p><small><a href="https://cran.r-project.org/web/packages/vegan/index.html" class="uri">https://cran.r-project.org/web/packages/vegan/index.html</a></small></p>
@@ -2345,8 +2426,8 @@ Philippe Massicotte
 <blockquote>
 <p>Documentation is one of the most important aspects of a good package.</p>
 </blockquote>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">browseVignettes</span>() <span class="co"># List available vignettes in an HTML browser</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">help</span>(sum) <span class="co"># Open the help file for the sum() function</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">browseVignettes</span>() <span class="co"># List available vignettes in an HTML browser</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a><span class="fu">help</span>(sum) <span class="co"># Open the help file for the sum() function</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="importing-data-in-r" class="slide level2">
 <h2>Importing data in R</h2>
@@ -2380,7 +2461,7 @@ Philippe Massicotte
 </section>
 <section id="structure-of-a-df" class="slide level2">
 <h2>Structure of a df</h2>
-<p>After you open a data file, it is always a good idea to look at the structure of the returned data frame. This ensures that all variables have the right types.</p>
+<p>After you open a data file, it is always a good idea to look at the structure (<code>str()</code>) of the returned data frame. This ensures that all variables have the right types.</p>
 <div id="qwebr-insertion-location-33"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
@@ -2391,19 +2472,26 @@ Philippe Massicotte
 </section>
 <section id="accessing-elements-of-data-frame" class="slide level2">
 <h2>Accessing elements of data frame</h2>
-<p>There are two main ways to access data of a data frame.</p>
+<ul>
+<li>There are two main ways to access data of a data frame.</li>
+</ul>
 <h4 id="first-method">First method</h4>
 <p>The first way to access elements of a data frame consists in using <strong>indexes</strong> as we did for accessing matrix.</p>
-<p>For example,</p>
+<p>For example, to get the value of the 3rd column of the 1st row of the <code>mtcars</code> data frame, we can use the following code:</p>
 <div id="qwebr-insertion-location-35"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="accessing-elements-of-data-frame-1" class="slide level2">
 <h2>Accessing elements of data frame</h2>
-<p>Accessing columns of a data frame.</p>
+<ul>
+<li>Accessing columns of a data frame.</li>
+</ul>
 <div id="qwebr-insertion-location-36"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Accessing rows of a data frame.</p>
+<p><br></p>
+<ul>
+<li>Accessing rows of a data frame.</li>
+</ul>
 <div id="qwebr-insertion-location-37"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
@@ -2411,12 +2499,14 @@ Philippe Massicotte
 <h2>Accessing elements of data frame</h2>
 <h4 id="second-method">Second method</h4>
 <p>The second method to access elements of a data frame consists in using the <code>$</code> operator using the <code>df$variable</code> scheme.</p>
+<p><br></p>
 <div id="qwebr-insertion-location-38"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="accessing-elements-of-data-frame-3" class="slide level2">
 <h2>Accessing elements of data frame</h2>
 <p>Using the second method makes things more obvious and easy to read since you don’t have to wonder about the position (indexes) of the variables in the data frame.</p>
+<p><br></p>
 <div id="qwebr-insertion-location-39"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
@@ -2519,6 +2609,12 @@ Philippe Massicotte
 </div><div class="column" style="width:50%;">
 <p>Read the first 10 lines of <code>myfile.csv</code></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="fu">read_csv</span>(<span class="st">"myfile.csv"</span>, <span class="at">n_max =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<p>Only read the <code>date</code> and <code>temperature</code> columns in <code>myfile.csv</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb10-2"><a href="" aria-label="2"></a>  <span class="st">"myfile.csv"</span>,</span>
+<span id="cb10-3"><a href="" aria-label="3"></a>  <span class="at">col_select =</span> <span class="fu">c</span>(<span class="st">"date"</span>, <span class="st">"temperature"</span>)</span>
+<span id="cb10-4"><a href="" aria-label="4"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </div>
 </section>
@@ -2531,18 +2627,18 @@ Philippe Massicotte
 </div>
 </div>
 <div class="fragment">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="fu">write_csv</span>(df, <span class="st">"/path/to/myfile.csv"</span>)</span>
-<span id="cb10-2"><a href="" aria-label="2"></a><span class="fu">write_csv2</span>(df, <span class="st">"/path/to/myfile.csv"</span>)</span>
-<span id="cb10-3"><a href="" aria-label="3"></a><span class="fu">write_tsv</span>(df, <span class="st">"/path/to/myfile.tsv"</span>)</span>
-<span id="cb10-4"><a href="" aria-label="4"></a><span class="fu">write_delim</span>(df, <span class="st">"/path/to/myfile.tab"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="fu">write_csv</span>(df, <span class="st">"/path/to/myfile.csv"</span>)</span>
+<span id="cb11-2"><a href="" aria-label="2"></a><span class="fu">write_csv2</span>(df, <span class="st">"/path/to/myfile.csv"</span>)</span>
+<span id="cb11-3"><a href="" aria-label="3"></a><span class="fu">write_tsv</span>(df, <span class="st">"/path/to/myfile.tsv"</span>)</span>
+<span id="cb11-4"><a href="" aria-label="4"></a><span class="fu">write_delim</span>(df, <span class="st">"/path/to/myfile.tab"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="exporting-data-1" class="slide level2">
 <h2>Exporting data</h2>
 <p>For example, you could export the <code>mtcars</code> data frame in tab-delimited and comma-delimited files on your desktop:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="fu">write_delim</span>(mtcars, <span class="st">"~/Desktop/mtcars.txt"</span>)</span>
-<span id="cb11-2"><a href="" aria-label="2"></a><span class="fu">write_delim</span>(mtcars, <span class="st">"~/Desktop/mtcars.txt"</span>, <span class="at">delim =</span> <span class="st">"---"</span>) <span class="co"># Don't do that!</span></span>
-<span id="cb11-3"><a href="" aria-label="3"></a><span class="fu">write_csv</span>(mtcars, <span class="st">"~/Desktop/mtcars.csv"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a><span class="fu">write_delim</span>(mtcars, <span class="st">"~/Desktop/mtcars.txt"</span>)</span>
+<span id="cb12-2"><a href="" aria-label="2"></a><span class="fu">write_delim</span>(mtcars, <span class="st">"~/Desktop/mtcars.txt"</span>, <span class="at">delim =</span> <span class="st">"---"</span>) <span class="co"># Don't do that!</span></span>
+<span id="cb12-3"><a href="" aria-label="3"></a><span class="fu">write_csv</span>(mtcars, <span class="st">"~/Desktop/mtcars.csv"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="data-manipulation" class="slide level2">
 <h2>Data manipulation</h2>
@@ -2570,11 +2666,11 @@ Philippe Massicotte
 <section id="the-tidyverse-1" class="slide level2">
 <h2>The tidyverse</h2>
 <p>The package is not included in the base installation of R.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a><span class="co"># Install the tidyverse packages</span></span>
-<span id="cb12-2"><a href="" aria-label="2"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span>
-<span id="cb12-3"><a href="" aria-label="3"></a></span>
-<span id="cb12-4"><a href="" aria-label="4"></a><span class="co"># Load all the packages included in tidyverse</span></span>
-<span id="cb12-5"><a href="" aria-label="5"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="co"># Install the tidyverse packages</span></span>
+<span id="cb13-2"><a href="" aria-label="2"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span>
+<span id="cb13-3"><a href="" aria-label="3"></a></span>
+<span id="cb13-4"><a href="" aria-label="4"></a><span class="co"># Load all the packages included in tidyverse</span></span>
+<span id="cb13-5"><a href="" aria-label="5"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can refer to the <a href="https://posit.co/resources/cheatsheets/">cheat sheets</a> for an overview of the package’s functions.</p>
 </section>
 <section id="useful-tidyverse-functions" class="slide level2">
@@ -2700,17 +2796,11 @@ Philippe Massicotte
 </tr>
 </tbody>
 </table>
+</div>
+<div class="fragment">
 <p><br></p>
 <p>This dataset hides all <a href="https://tidyr.tidyverse.org/articles/tidy-data.html"><strong>5 classic tidy data problems</strong></a>.</p>
 </div>
-</section>
-<section id="get-the-data" class="slide level2">
-<h2>Get the data</h2>
-<ul>
-<li><a href="https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data/sales_beachside.csv" target="_blank">sales_beachside.csv</a></li>
-<li><a href="https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data/sales_downtown.csv" target="_blank">sales_downtown.csv</a></li>
-</ul>
-<p>Right-click → <em>Save link as…</em> and save them in your project folder.</p>
 </section>
 <section id="problem-1-one-type-of-observation-many-tables" class="slide level2">
 <h2>Problem #1: <span class="mistake">one type of observation, many tables</span></h2>
@@ -2815,9 +2905,6 @@ Philippe Massicotte
 <section id="problem-4-variables-in-both-rows-and-columns" class="slide level2">
 <h2>Problem #4: <span class="mistake">variables in both rows and columns</span></h2>
 <p><code>metric</code> holds variable names (<code>revenue</code>, <code>units_sold</code>) as row values</p>
-<div class="fragment reveal-cell-fill">
-
-</div>
 <div id="qwebr-insertion-location-52"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
@@ -2825,9 +2912,6 @@ Philippe Massicotte
 <h2>Fix #4: <span class="fix-label">variables in both rows and columns</span></h2>
 <div class="fix">
 <p>Pivot wider: turn <code>metric</code> values into <code>revenue</code> and <code>units_sold</code> columns</p>
-</div>
-<div class="fragment reveal-cell-fill">
-
 </div>
 <div id="qwebr-insertion-location-53"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>

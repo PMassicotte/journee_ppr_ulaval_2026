@@ -24,12 +24,37 @@ filters:
   - webr
 ---
 
+:::: {.columns}
+
+::: {.column width=50%}
+
+![](./img/terminal_phil.png){fig-alt="Badge showing the name of the presenter (Philippe Massicotte)."}
+:::
+
+::: {.column width=50% .spaced .medium}
+
+<br>
+
+{{< fa brands github >}} https://github.com/PMassicotte
+
+{{< fa envelope >}} philippe.massicotte@takuvik.ulaval.ca
+
+{{< fa brands x-twitter >}} @philmassicotte
+
+{{< fa brands mastodon >}} https://fosstodon.org/@philmassicotte
+
+{{< fa blog >}} www.pmassicotte.com
+
+:::
+
+::::
+
 # Outlines
 
-- Rapid introduction to R
+- Introduction to R
 - How to clean data with R
 
-# Quick Introduction to R
+# Quick introduction to R
 
 ```{webr}
 #| context: setup
@@ -91,7 +116,7 @@ registerS3method(
 )
 ```
 
-## Why using R
+## Why using R?
 
 - It is a free software!
 
@@ -125,12 +150,18 @@ In its simplest form, R can be used as a calculator.
 
 . . .
 
-We can also use R built-in functions like `log()` and `sin()`.
+We can also use R built-in **functions** like `log()` and `sin()`.
 
 ```{webr}
 2 + log(2)
 sin(pi / 2) # pi is a predefined constant in R
 ```
+
+<br>
+
+::: {.callout-note}
+We will see what are functions later, but for now, just know that they are a way to perform a specific task in R.
+:::
 
 ## Variables
 
@@ -145,16 +176,29 @@ x <- 120
 # Typing the name of the variable will print its value
 x
 
-# A character variable
-my_variable <- "hi"
-my_variable
+# Now we can reuse `x` to perform more calculation
+y <- x + 10 # Create a new variable `y` and assign the value of `x + 10` to it
+y
 ```
+
+<br>
+
+::: {.callout-note}
+In R the `#` symbol is used to add comments in the code. Everything after the `#` symbol is ignored by R.
+:::
 
 ## Variable names
 
 > You have to be careful when choosing a variable name. There are few rules to respect.
 
-1. Can contain both letters and numbers, but must start with a letter (good: x123, bad: 1x23)
+1. Can contain both letters and numbers, but must start with a letter:
+
+- Good: `x123`
+- Bad: `1x23` (can not start with a number)
+
+```{webr}
+1x12 <- 10
+```
 
 2. Should not contain special characters (à, è, æ, ø, å, ?, %, ', $, etc.)
 
@@ -162,10 +206,10 @@ my_variable
 
 ## Basic data types
 
-> - numeric: `12.3`, `pi`, `1`, etc.
-> - character: `"a"`, `"text"`, `"long text with space"`
-> - boolean/logical: `TRUE/1`, `FALSE/0`
-> - date: `2016-01-31` (use ISO format, large -> small)
+- numeric: `12.3`, `pi`, `1`, etc.
+- character: `"a"`, `"text"`, `"long text with space"`
+- boolean/logical: `TRUE/1`, `FALSE/0`
+- date: `2016-01-31` (use ISO format, large -> small)
 
 We can use the `class()` function to get the type of a variable.
 
@@ -202,7 +246,8 @@ class(x)
 
 ## Vectors
 
-- Vectors are arrays of successive elements. Elements of a vector can be, for example: **numeric**, **character**, **logical**, **date**.
+- Vectors are arrays of successive elements.
+  - Elements of a vector can be, for example: **numeric**, **character**, **logical**, **date**.
 
 - Vectors are created using the `c()` function with `,` used to separate elements.
 
@@ -244,6 +289,8 @@ Given the vector `x`:
 x <- c(1, 4, -1, 10, 5.4)
 ```
 
+<br>
+
 #### Question #1
 
 What is the value of:
@@ -259,6 +306,8 @@ Given the vector `x`:
 ```{webr}
 x <- c(1, 4, -1, 10, 5.4)
 ```
+
+<br>
 
 #### Question #2
 
@@ -358,9 +407,9 @@ mean(x, na.rm = TRUE) # Remove NA values before calculating the mean
 
 ## Functions
 
-A function is a procedure that performs different commands and returns only the computed result.
+- A function is a procedure that performs different commands and returns only the computed result.
 
-The user does not see the source code of the function since they are (usually) only interested in the result.
+- The user does not see the source code of the function since they are (usually) only interested in the result.
 
 ## Schema of a function
 
@@ -406,7 +455,7 @@ add(x = 1, y = 2, z = 3) # The named approach is usually a better way
 
 ## Structure of a function
 
-```{webr}
+```r
 my_function <- function(param1, param2, ...) {
   # Do something super cool with param1 and param2
 
@@ -422,7 +471,7 @@ The function `return()` is used to return the final result(s) of a function.
 Let's create a function that will sum 3 values.
 
 ```{webr}
-my_first_r_function <- function(x, y, z) {
+add <- function(x, y, z) {
   # Do something here with arguments x, y, z
   result <- x + y + z
 
@@ -431,13 +480,15 @@ my_first_r_function <- function(x, y, z) {
 }
 
 # x = 1, y = 2, z = 3
-my_first_r_function(1, 2, 3)
+add(1, 2, 3)
 ```
 
 ## Your first R function
 
+We can also use functions withing function calls.
+
 ```{webr}
-my_first_r_function <- function(x, y, z) {
+add <- function(x, y, z) {
   # Do something here with arguments x, y, z
   result <- x + y + z
 
@@ -446,7 +497,7 @@ my_first_r_function <- function(x, y, z) {
 }
 
 # x = -3.141593, y = 0.9092974, z = 32
-my_first_r_function(-pi, sin(2), 32)
+add(-pi, sin(2), 32)
 ```
 
 ## Required vs optional parameters
@@ -460,16 +511,16 @@ my_first_r_function(-pi, sin(2), 32)
 In some cases, parameters of a function must **obligatorily** be provided by the user.
 
 ```{webr}
-my_first_r_function <- function(x, y, z) {
+add <- function(x, y, z) {
   result <- x + y + z
   return(result)
 }
 
 # x = 1, y = 2, z = 3
-my_first_r_function(1, 2, 3) # Call the function with 3 parameters.
+add(1, 2, 3) # Call the function with 3 parameters.
 
 # x = 1, y = 2, z = ???
-my_first_r_function(1, 2) # Call the function with only 2 parameters.
+add(1, 2) # Call the function with only 2 parameters.
 ```
 
 ## Optional parameters
@@ -477,34 +528,43 @@ my_first_r_function(1, 2) # Call the function with only 2 parameters.
 Optional parameters mean that the function has been written with default values for some of its parameters. If the user does not specify them, the default value will be used.
 
 ```{webr}
-my_first_r_function <- function(x, y, z = 2) {
+add <- function(x, y, z = 2) {
   result <- x + y + z
   return(result)
 }
 
-my_first_r_function(1, 2) # Same as x = 1, y = 2, z = 2
+add(1, 2) # Same as x = 1, y = 2, z = 2
 ```
 
 ## Optional parameters
 
 ```{webr}
-my_first_r_function <- function(x, y, z = 2) {
+add <- function(x, y, z = 2) {
   result <- x + y + z
   return(result)
 }
 
-my_first_r_function(1, 2, 1) # Same as x = 1, y = 2, z = 1
+add(1, 2, 1) # Same as x = 1, y = 2, z = 1
 ```
+
+::: {.callout-note}
+One can see which parameters are required and which are optional by looking at the function definition. Optional parameters have default values.
+
+For example lets look at the documentation for the `rnorm()` [function](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Normal)
+:::
 
 ## Packages
 
-There are already many functions defined in R.
+- There are already many functions defined in R.
 
-R has a rapidly growing community → users develop external functions which are grouped into **packages** or **libraries**.
+- The R ecosystem is very rich and allows to perform a lot of tasks.
+  - Users develop external functions which are grouped into **packages** or **libraries**.
 
 ## R packages
 
 We first need to **install** and **load** libraries before we can use them.
+
+<br>
 
 #### Installation
 
@@ -513,6 +573,8 @@ We first need to **install** and **load** libraries before we can use them.
 install.packages("vegan")
 ```
 
+<br>
+
 #### Loading
 
 ```r
@@ -520,7 +582,7 @@ install.packages("vegan")
 library("vegan")
 ```
 
-## R packages
+<br>
 
 #### Updating
 
@@ -531,9 +593,9 @@ update.packages(ask = FALSE)
 
 ## Packages
 
-There are a ton of packages on CRAN (20 000+) and not all of them are good.
+- There are a ton of packages on CRAN (20 000+) and not all of them are good.
 
-The frequency at which a package is updated is a good first sign of quality. The date at which a package has been updated can be found in the **DESCRIPTION** file.
+- The frequency at which a package is updated is a good first sign of quality. The date at which a package has been updated can be found in the **DESCRIPTION** file.
 
 **vegan package**
 
@@ -547,9 +609,6 @@ The frequency at which a package is updated is a good first sign of quality. The
 
 ```r
 browseVignettes() # List available vignettes in an HTML browser
-```
-
-```r
 help(sum) # Open the help file for the sum() function
 ```
 
@@ -580,13 +639,14 @@ A data frame can be seen as a matrix with the difference that **columns (variabl
 `mtcars` is a data frame included in R.
 
 ```{webr}
-# See the first 6 rows of the mtcars data frame
+# See the first 6 rows of the mtcars data frame.
+# We use the head() function to see the first 6 rows of a data frame.
 head(mtcars)
 ```
 
 ## Structure of a df
 
-After you open a data file, it is always a good idea to look at the structure of the returned data frame. This ensures that all variables have the right types.
+After you open a data file, it is always a good idea to look at the structure (`str()`) of the returned data frame. This ensures that all variables have the right types.
 
 ```{webr}
 str(mtcars) # str stands for structure
@@ -602,13 +662,13 @@ ncol(mtcars) # Return the number of columns (variables)
 
 ## Accessing elements of data frame
 
-There are two main ways to access data of a data frame.
+- There are two main ways to access data of a data frame.
 
 #### First method
 
 The first way to access elements of a data frame consists in using **indexes** as we did for accessing matrix.
 
-For example,
+For example, to get the value of the 3rd column of the 1st row of the `mtcars` data frame, we can use the following code:
 
 ```{webr}
 mtcars[1, 3]
@@ -616,13 +676,15 @@ mtcars[1, 3]
 
 ## Accessing elements of data frame
 
-Accessing columns of a data frame.
+- Accessing columns of a data frame.
 
 ```{webr}
 mtcars[, 4] # Column 4 (i.e "hp")
 ```
 
-Accessing rows of a data frame.
+<br>
+
+- Accessing rows of a data frame.
 
 ```{webr}
 mtcars[1, ] # First row
@@ -634,6 +696,8 @@ mtcars[1, ] # First row
 
 The second method to access elements of a data frame consists in using the `$` operator using the `df$variable` scheme.
 
+<br>
+
 ```{webr}
 mtcars$cyl # Return the values of the vector named "cyl"
 ```
@@ -641,6 +705,8 @@ mtcars$cyl # Return the values of the vector named "cyl"
 ## Accessing elements of data frame
 
 Using the second method makes things more obvious and easy to read since you don't have to wonder about the position (indexes) of the variables in the data frame.
+
+<br>
 
 ```{webr}
 mtcars$cyl[1:10] # first 10 values of the vector named "cyl"
@@ -736,6 +802,17 @@ Read the first 10 lines of `myfile.csv`
 
 ```r
 read_csv("myfile.csv", n_max = 10)
+```
+
+<br>
+
+Only read the `date` and `temperature` columns in `myfile.csv`
+
+```r
+read_csv(
+  "myfile.csv",
+  col_select = c("date", "temperature")
+)
 ```
 
 :::
@@ -878,16 +955,11 @@ read_csv("sales_beachside.csv") |>
 | `metric`      | Type of value reported: `revenue` (💰) or `units_sold` (🍦) |
 | `Jan` → `Apr` | Monthly value for the metric                                |
 
+. . .
+
 </br>
 
 This dataset hides all [**5 classic tidy data problems**](https://tidyr.tidyverse.org/articles/tidy-data.html).
-
-## Get the data
-
-- [sales_beachside.csv](https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data/sales_beachside.csv){target="_blank"}
-- [sales_downtown.csv](https://raw.githubusercontent.com/PMassicotte/journee_ppr_ulaval_2026/main/data/sales_downtown.csv){target="_blank"}
-
-Right-click → _Save link as..._ and save them in your project folder.
 
 ## Problem #1: [one type of observation, many tables]{.mistake}
 
@@ -1135,9 +1207,6 @@ tidy_flavor
 
 `metric` holds variable names (`revenue`, `units_sold`) as row values
 
-::: {.fragment .reveal-cell-fill}
-:::
-
 ```{webr}
 #| results: asis
 #|label: show-tidy-flavor
@@ -1155,9 +1224,6 @@ tidy_flavor |>
 
 :::{.fix}
 Pivot wider: turn `metric` values into `revenue` and `units_sold` columns
-:::
-
-::: {.fragment .reveal-cell-fill}
 :::
 
 ```{webr}
