@@ -31,9 +31,10 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # _extensions/coatless/webr is gitignored, so fetch it here
+      # _extensions/coatless/webr is gitignored (not provided by the flake), so fetch it here.
+      # Pinned: newer quarto-webr requires quarto >=1.11, nixpkgs has 1.10.x
       - name: Install quarto-webr extension
-        run: nix develop --command quarto add coatless/quarto-webr --no-prompt
+        run: nix develop --command quarto add coatless/quarto-webr@0.4.3 --no-prompt
 
       - name: Publish to GitHub Pages (and render)
         run: nix develop --command quarto publish gh-pages index.qmd --no-prompt --no-browser
