@@ -1177,7 +1177,7 @@ tidy_flavor |>
   )
 ```
 
-## Fix #3: [split a column with `separate_wider_delim()`]{.fix-label}
+## Fix #3: [split a column]{.fix-label}
 
 `separate_wider_delim()` splits one column into several columns, using a delimiter.
 
@@ -1190,7 +1190,7 @@ tidy_flavor |>
 )</div>
 ```
 
-## Fix #3: [split a column with `separate_wider_delim()`]{.fix-label}
+## Fix #3: [split a column]{.fix-label}
 
 ```{webr}
 tidy_flavor <- separate_wider_delim(
@@ -1228,7 +1228,7 @@ Pivot wider: turn `metric` values into `revenue` and `units_sold` columns
 
 ```{webr}
 #| results: asis
-#|label: pivot-wider
+#| label: pivot-wider
 #| context: output
 
 tidy_metric <- tidy_flavor |>
@@ -1384,9 +1384,8 @@ sales
 Now that we have tidy data, it becomes easier to explore the data. For example, lets make an histogram using the `revenue` column.
 
 ```{webr}
-sales |>
-  ggplot(aes(x = revenue)) +
-  geom_histogram()
+str(sales)
+hist(sales$revenue)
 ```
 
 ## Questions?
