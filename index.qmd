@@ -5,10 +5,13 @@ date: 2026-12-02
 lang: en
 engine: markdown
 author: "Philippe Massicotte"
+notes: https://tinyurl.com/pprul-2026
 format:
   revealjs:
     fig-dpi: 300
     theme: style/slides.scss
+    template-partials:
+      - style/title-slide.html
     height: 1080
     width: 1920
     slide-level: 2

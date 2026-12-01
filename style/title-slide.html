@@ -1,0 +1,24 @@
+<section id="$idprefix$title-slide"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$ class="quarto-title-block">
+  <h1 class="title">$title$</h1>
+$if(subtitle)$
+  <p class="subtitle">$subtitle$</p>
+$endif$
+
+<div class="quarto-title-authors">
+$for(by-author)$
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+$if(by-author.url)$<a href="$by-author.url$">$endif$$if(by-author.name.literal)$$by-author.name.literal$$endif$$if(by-author.url)$</a>$endif$
+</div>
+</div>
+$endfor$
+</div>
+
+$if(date)$
+  <p class="date">$date$</p>
+$endif$
+$if(notes)$
+  <p class="title-notes"><a href="$notes$">$notes$</a></p>
+  <p> <img src="./img/pprul-2026-qr.png" width="300" height="300" alt=""></p>
+$endif$
+</section>

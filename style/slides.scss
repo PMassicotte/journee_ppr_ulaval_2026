@@ -569,3 +569,9 @@ div.reveal div.slides section.quarto-title-block .subtitle {
   font-style: italic;
   font-weight: normal;
 }
+
+/* Notes link on title slide */
+#title-slide .title-notes {
+  margin-top: 1em;
+  font-size: 1.2em;
+}
