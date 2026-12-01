@@ -132,7 +132,9 @@ registerS3method(
 
 ## RStudio interface
 
-[Download RStudio](https://posit.co/downloads)
+- [Install R](https://www.r-project.org/)
+
+- [Install RStudio](https://posit.co/downloads)
 
 ![](img/rstudio.png){fig-align="center" width=50% fig-alt="RStudio interface and its main components"}
 
