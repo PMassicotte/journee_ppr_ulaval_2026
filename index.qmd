@@ -548,6 +548,8 @@ add <- function(x, y, z = 2) {
 add(1, 2, 1) # Same as x = 1, y = 2, z = 1
 ```
 
+<br>
+
 ::: {.callout-note}
 One can see which parameters are required and which are optional by looking at the function definition. Optional parameters have default values.
 
@@ -756,6 +758,8 @@ Use `read_csv2()` if you are using CSV files produced with EU settings (`;` inst
 
 There are many file formats supported by R. This is a list of functions to use to open the most used file formats.
 
+<br>
+
 | **Data format**                    | **Function**   | **Package** |
 | ---------------------------------- | -------------- | ----------- |
 | Comma separated values (.csv)      | `read_csv()`   | readr       |
@@ -769,6 +773,8 @@ There are many file formats supported by R. This is a list of functions to use t
 ## Reading files
 
 Functions to read files in R (using `readr`) often have the same schema:
+
+<br>
 
 . . .
 
@@ -824,6 +830,8 @@ read_csv(
 
 Similarly, exporting a data frame into a file can be done using: `write_*()`.
 
+<br>
+
 :::: {.r-fit-text}
 ::: {.code}
 
@@ -833,6 +841,8 @@ write\_\*([\<dataframe\>]{.fragment .highlight-orange}, [\"file\"]{.fragment .hi
 ::::
 
 . . .
+
+<br>
 
 ```r
 write_csv(df, "/path/to/myfile.csv")
@@ -844,6 +854,8 @@ write_delim(df, "/path/to/myfile.tab")
 ## Exporting data
 
 For example, you could export the `mtcars` data frame in tab-delimited and comma-delimited files on your desktop:
+
+<br>
 
 ```r
 write_tsv(mtcars, "~/Desktop/mtcars.tsv")
@@ -1379,6 +1391,43 @@ sales <- select(tidy_metric, -manager, -address)
 sales
 ```
 
+## Finally... {.scrollable}
+
+```{webr}
+#| editor-font-scale: 0.4
+files <- c("sales_beachside.csv", "sales_downtown.csv")
+
+# Step 1
+raw <- read_csv(files)
+
+# Step 2
+tidy_month <- pivot_longer(
+  raw,
+  cols = Jan:Apr,
+  names_to = "month",
+  values_to = "value"
+)
+
+# Step 3
+tidy_flavor <- separate_wider_delim(
+  tidy_month,
+  flavor_size,
+  delim = "-",
+  names = c("flavor", "size")
+)
+
+# Step 4
+tidy_metric <- tidy_flavor |>
+  pivot_wider(
+    names_from = metric,
+    values_from = value
+  )
+
+# Step 5
+stores <- distinct(tidy_metric, store, manager, address)
+sales <- select(tidy_metric, store, flavor, size, month, revenue, units_sold)
+```
+
 ## The pipe `|>`
 
 The pipe passes the result on its left as the **first argument** of the function on its right.
@@ -1412,46 +1461,47 @@ In RStudio, use **Ctrl + Shift + M** (**Cmd + Shift + M** on macOS) to insert th
 All the cleaning steps chained with the pipe, from the raw files to a tidy table.
 
 ```{.r code-line-numbers="|1|2-6|7-11|12-15|17-18"}
-tidy_sales <- read_csv(files) |>         # Fix #1: stack the files
-  pivot_longer(                          # Fix #2: month headers -> values
+tidy_sales <- read_csv(files) |>
+  pivot_longer(
     cols = Jan:Apr,
     names_to = "month",
     values_to = "value"
   ) |>
-  separate_wider_delim(                  # Fix #3: split flavor_size
+  separate_wider_delim(
     flavor_size,
     delim = "-",
     names = c("flavor", "size")
   ) |>
-  pivot_wider(                           # Fix #4: metric values -> columns
+  pivot_wider(
     names_from = metric,
     values_from = value
   )
 
-stores <- distinct(tidy_sales, store, manager, address) # Fix #5
-sales <- select(tidy_sales, -manager, -address)         # Fix #5
+stores <- distinct(tidy_sales, store, manager, address)
+sales <- select(tidy_sales, -manager, -address)
 ```
 
 ## Putting it all together: run it
 
 ```{webr}
-tidy_sales <- read_csv(files) |> # Fix #1: stack the files
-  pivot_longer(                  # Fix #2: month headers -> values
+files <- c("sales_beachside.csv", "sales_downtown.csv")
+
+tidy_sales <- read_csv(files) |>
+  pivot_longer(
     cols = Jan:Apr,
     names_to = "month",
     values_to = "value"
   ) |>
-  separate_wider_delim(          # Fix #3: split flavor_size
+  separate_wider_delim(
     flavor_size,
     delim = "-",
     names = c("flavor", "size")
   ) |>
-  pivot_wider(                   # Fix #4: metric values -> columns
+  pivot_wider(
     names_from = metric,
     values_from = value
   )
 
-# Fix #5: one table per observational unit
 stores <- distinct(tidy_sales, store, manager, address)
 sales <- select(tidy_sales, -manager, -address)
 
